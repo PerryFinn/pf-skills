@@ -1,0 +1,11 @@
+interface:
+  # 技能列表和标签中显示的名称。
+  display_name: 'pf-prune-tests'
+  # 技能列表中显示的简短说明。
+  short_description: '识别并清理重复覆盖、无法检出回归或过度依赖实现细节的测试'
+  # 从界面调用技能时提供的起始提示语。
+  default_prompt: '使用 $pf-prune-tests 按预期行为检查当前项目的测试，清理冗余或无效的用例。'
+
+policy:
+  # 设为 false 时仅通过 $pf-prune-tests 显式调用。
+  allow_implicit_invocation: false

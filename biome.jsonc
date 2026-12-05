@@ -24,6 +24,7 @@
       "!**/src-tauri",
       "!**/.nuxt",
       "!bts.jsonc",
+      "!skills",
       "!**/.expo",
       "!**/.wrangler",
       "!**/.alchemy",

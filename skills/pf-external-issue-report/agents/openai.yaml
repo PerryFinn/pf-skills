@@ -1,0 +1,3 @@
+policy:
+  # 设为 false 后，Codex 不会自动选用；仍可通过 $pf-external-issue-report 手动调用。
+  allow_implicit_invocation: false

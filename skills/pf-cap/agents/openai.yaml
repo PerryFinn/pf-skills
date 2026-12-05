@@ -1,0 +1,7 @@
+interface:
+  display_name: "pf-cap"
+  short_description: "按变更目的拆分 Git 提交，可只提交或只推送已有提交，默认提交并推送。"
+  icon_small: "./assets/git.svg"
+  icon_large: "./assets/git.svg"
+  brand_color: "#F03C2E"
+  default_prompt: "使用 $pf-cap 提交当前改动并推送到远端分支。"
