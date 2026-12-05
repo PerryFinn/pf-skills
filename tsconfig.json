@@ -1,0 +1,3 @@
+{
+  "extends": "@pf-skills/config/tsconfig.base.json"
+}

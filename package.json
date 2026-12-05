@@ -1,0 +1,59 @@
+{
+  "name": "pf-skills",
+  "private": true,
+  "type": "module",
+  "workspaces": {
+    "packages": [
+      "apps/*",
+      "packages/*"
+    ],
+    "catalog": {
+      "zod": "^4.6.7",
+      "typescript": "^6.0.3",
+      "varlock": "1.25.0",
+      "lucide-react": "^1.72.0",
+      "next-themes": "^0.4.6",
+      "react": "^19.3.1",
+      "react-dom": "^19.3.1",
+      "sonner": "^2.0.8",
+      "tailwindcss": "^4.3.5",
+      "@orpc/server": "^1.16.2",
+      "@orpc/client": "^1.16.2",
+      "@orpc/openapi": "^1.16.2",
+      "@orpc/zod": "^1.16.2",
+      "@types/react": "^19.3.0",
+      "@types/react-dom": "^19.3.0"
+    }
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "check": "ultracite check",
+    "check-types": "turbo run check-types",
+    "dev": "turbo run dev",
+    "dev:web": "turbo run dev -F web --",
+    "env:generate": "varlock codegen --path ./apps/web/",
+    "fix": "ultracite fix",
+    "postinstall": "varlock codegen --path ./apps/web/",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,json,jsonc,css,html,graphql,gql}": [
+      "bunx ultracite fix"
+    ]
+  },
+  "dependencies": {
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.15",
+    "@pf-skills/config": "workspace:*",
+    "@types/node": "^26.6.6",
+    "husky": "latest",
+    "lint-staged": "^17.6.3",
+    "turbo": "^2.11.11",
+    "typescript": "catalog:",
+    "ultracite": "8.0.0",
+    "varlock": "catalog:"
+  },
+  "packageManager": "bun@1.4.4"
+}
