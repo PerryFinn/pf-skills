@@ -14,6 +14,7 @@
     "@orpc/openapi": "catalog:",
     "@orpc/server": "catalog:",
     "@orpc/zod": "catalog:",
+    "@pf-skills/skills": "workspace:*",
     "zod": "catalog:"
   },
   "devDependencies": {
