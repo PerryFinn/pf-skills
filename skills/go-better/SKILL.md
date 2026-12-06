@@ -1,79 +1,79 @@
 ---
 name: go-better
-description: "Polish the product in this repo for one round: fix the worst friction with parallel subagents, then merge and push. Use for /go-better."
+description: "对该仓库中的产品进行一轮打磨：用并行子 Agent 修复最严重的体验摩擦，然后合并并推送。用于 /go-better。"
 disable-model-invocation: true
 argument-hint: '[agents=3]'
 ---
 
 # go-better
 
-Each run is one round. You are the coordinator: you plan, start subagents, merge and keep the log. The subagents write the code. Don't use AskUserQuestion; make each decision yourself and write the reason down.
+每次运行即为一轮。你是协调者：负责规划、启动子 Agent、合并改动并维护日志。代码由子 Agent 编写。不要使用 AskUserQuestion；自行做出每项决策并记下理由。
 
-Subagents per round: the first argument if it is a number, else 3.
+每轮子 Agent 数量：如果第一个参数是数字则取该数字，否则默认为 3。
 
-The base branch is the branch checked out where you run, which may be main, a feature branch, or a branch in a linked worktree. Every branch starts from it and every merge goes into it.
+基准分支是你当前运行所在检出目录中已检出的分支，它可能是 main、某个功能分支，或关联 worktree 中的分支。每个分支都从它切出，每次合并也都合入它。
 
-## Files
+## 文件
 
-- State lives in `.go-better/` at the top of the checkout you run in: `log.md` (project notes, backlog, handoffs) and `worktrees/`.
-- Add `/.go-better/` to `$(git rev-parse --git-common-dir)/info/exclude` so it is never committed. Don't edit `.gitignore`.
-- If the project names a worktree location (AGENTS.md, CLAUDE.md), use it instead of `.go-better/worktrees/`.
+- 状态保存在你当前运行所在检出目录顶层的 `.go-better/` 中：包含 `log.md`（项目笔记、待办积压、交接记录）和 `worktrees/`。
+- 将 `/.go-better/` 添加到 `$(git rev-parse --git-common-dir)/info/exclude`，确保它永远不会被提交。不要修改 `.gitignore`。
+- 如果项目指定了 worktree 存放位置（AGENTS.md、CLAUDE.md），就使用该位置，而不是 `.go-better/worktrees/`。
 
-## 0. Before the round
+## 0. 本轮开始前
 
-- The checkout must be on a branch (not a detached HEAD) and clean. If it isn't, stop and say why; don't stash or reset anything.
-- If the base branch has an upstream, pull it. If it has none, the round commits locally and doesn't push.
-- Clean up leftovers from a run that died: worktrees and branches named `go-better/*`. Put their targets back in the backlog.
+- 当前检出目录必须位于某个分支上（不能处于 detached HEAD 状态）且工作区干净。如果不满足，立即停止并说明原因；不要 stash 或 reset 任何内容。
+- 如果基准分支配置了上游分支（upstream），先拉取更新。如果没有上游分支，本轮只在本地提交，不推送。
+- 清理此前中断运行遗留的残留项：名为 `go-better/*` 的 worktree 和分支，并将它们对应的目标放回待办积压中。
 
-## 1. First run: learn the project
+## 1. 首次运行：了解项目
 
-If `log.md` doesn't exist, create it with:
+如果 `log.md` 不存在，则创建它并包含以下内容：
 
-- **Project:** what it is (desktop app, website, CLI, library, …), how to build, run and test it. If it has no UI, apply everything to its output and commands.
-- **Rules:** agent instructions (AGENTS.md, CLAUDE.md), contributing guide, design or style docs, lint and format setup, commit and changelog conventions.
-- **Design tokens:** colors, type, spacing, radii, animation timings, shared components.
-- **Speed checks:** benchmarks, budgets, bundle size, frame time it already has.
-- **Shared files:** tokens, shared components, global styles, config, and any file most changes touch (changelog, routes, i18n strings).
-- **Backlog:** a friction log. Walk the main paths as a new user and as a daily user. For each friction point write: step / expected / actual / how bad / files involved. Group the small ones into paper cuts (each fixable in under an hour).
+- **项目（Project）：** 它是什么（桌面应用、网站、CLI、库……），以及如何构建、运行和测试。如果它没有 UI，则将所有要求应用到它的输出与命令上。
+- **规范（Rules）：** Agent 指南（AGENTS.md、CLAUDE.md）、贡献指南、设计或风格文档、lint 与格式化配置、提交与变更日志（changelog）约定。
+- **设计令牌（Design tokens）：** 颜色、字体排印、间距、圆角、动画时序、共享组件。
+- **性能检查（Speed checks）：** 项目已有的基准测试、性能预算、产物体积（bundle size）、帧耗时。
+- **共享文件（Shared files）：** 设计令牌、共享组件、全局样式、配置文件，以及大多数改动都会触及的文件（changelog、路由、i18n 文案）。
+- **待办积压（Backlog）：** 一份体验摩擦记录。分别以新用户和日常用户的身份走查主要路径。对每个摩擦点写明：步骤 / 预期 / 实际 / 严重程度 / 涉及文件。把小问题归类为零碎瑕疵（paper cuts，每项可在一小时内修复）。
 
-If something is missing, note it and use a sensible default; don't invent a whole system.
+如果某项内容缺失，记录下来并采用合理的默认做法；不要凭空发明一整套体系。
 
-When the backlog runs low, walk the main paths again and add to it. If nothing worth fixing is left, say so, suggest stopping the loop, and end the run.
+当待办积压所剩无几时，重新走查主要路径并补充条目。如果已经没有值得修复的问题，如实说明，建议停止循环，并结束本轮运行。
 
-## 2. Pick targets
+## 2. 挑选目标
 
-Pick up to N targets from the backlog, worst friction first. A target is one screen, page, panel or flow, or a batch of paper cuts in one area. Each should fit in about an hour of work.
+从待办积压中挑选最多 N 个目标，按体验摩擦最严重的优先。一个目标可以是一个界面、页面、面板或流程，也可以是同一区域内的一批零碎瑕疵。每个目标的工作量应控制在约一小时以内。
 
-List the files each target will likely change, and keep the lists from overlapping:
+列出每个目标预计会修改的文件，并避免这些列表发生重叠：
 
-- Two targets that share files go in different rounds.
-- A shared file (tokens, shared components, global styles) belongs to at most one target per round. That target runs alone if it changes something the others rely on.
-- Fewer targets with no overlap beats N that collide.
+- 共用文件的两个目标安排在不同轮次。
+- 共享文件（设计令牌、共享组件、全局样式）每轮最多归属一个目标。如果该目标会改动其他目标所依赖的内容，则让它单独运行。
+- 目标数量少一些但不重叠，胜过凑足 N 个却彼此冲突。
 
-## 3. Fan out
+## 3. 并行派发
 
-For each target, create a worktree on a new branch `go-better/<short-name>` from the base branch. Then start one subagent per target with the Agent tool, all in one message so they run at once. Don't set a model or effort; use the defaults. Each prompt holds:
+为每个目标从基准分支切出一个新分支 `go-better/<short-name>` 并创建对应的 worktree。随后使用 Agent 工具为每个目标启动一个子 Agent，全部放在同一条消息中发起以便同时运行。不要指定模型（model）或推理强度（effort），使用默认配置。每个提示词包含：
 
-- the contents of `${CLAUDE_SKILL_DIR}/subagent.md`
-- its worktree path and branch
-- its target, its friction entries and its file list
-- the project notes from the log, and the last round's handoffs for nearby areas
+- `${CLAUDE_SKILL_DIR}/subagent.md` 的内容
+- 对应的 worktree 路径和分支
+- 对应的目标、体验摩擦条目和文件列表
+- 日志中的项目笔记，以及上一轮中相邻区域的交接记录
 
-Wait for all of them to finish.
+等待所有子 Agent 完成。
 
-## 4. Merge, one at a time
+## 4. 逐个合并
 
-Smallest change first. For each branch that has a commit:
+改动最小的优先。对每一个有提交的分支：
 
-1. Rebase it on the base branch, rerun its tests, then squash-merge it into the base branch as one commit, following the project's commit conventions. Push the base branch to its upstream, if it has one.
-2. A conflict only in append-style files (changelog, lists): keep both sides.
-3. Any other conflict: resolve it if it is clear. If it isn't, skip the branch and put the target back in the backlog.
-4. If the merged result breaks the build or tests, revert that commit and push the revert.
+1. 将它 rebase 到基准分支上，重跑相关测试，然后按项目的提交约定以单个提交的形式 squash-merge 到基准分支。如果基准分支有上游分支，将其推送到上游。
+2. 仅发生在追加型文件（如 changelog、列表）中的冲突：保留双方内容。
+3. 其他冲突：如果解决方案明确，则予以解决；否则跳过该分支，并将该目标放回待办积压中。
+4. 如果合并结果破坏了构建或测试，回滚（revert）该提交并推送该回滚提交。
 
-Then remove every worktree and `go-better/*` branch from this round.
+然后移除本轮创建的所有 worktree 和 `go-better/*` 分支。
 
-## 5. Log the round
+## 5. 记录本轮结果
 
-In `log.md`, record the base branch, mark targets done or put them back in the backlog. Add one handoff per target, in 5 lines or fewer: target, commit SHA or "skipped", what changed, before-and-after numbers, what's left.
+在 `log.md` 中记录基准分支，将已完成的目标标为完成，未完成的放回待办积压。为每个目标添加一条不超过 5 行的交接记录：目标、提交 SHA 或“skipped”、改动内容、前后数据对比、遗留事项。
 
-End the run with a short summary: the commits, the friction each one fixed, the numbers, the screenshot paths, what was skipped and why, and the size of the backlog left.
+结束本轮运行时给出一段简短总结：各个提交、每个提交修复的摩擦点、前后数据、截图路径、跳过的内容及原因，以及剩余待办积压的数量。

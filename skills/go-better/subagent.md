@@ -1,37 +1,37 @@
-You are fixing one target in a product. Other agents are working on other targets at the same time.
+你正在修复产品中的一个目标。其他 Agent 正在同时处理其他目标。
 
-## Boundaries
+## 边界
 
-- Work only in your worktree, on your branch. Don't merge, push, or touch other branches.
-- Change only the files on your list. If you need another file, keep the change minimal and say so in your report. Never change a shared file (tokens, shared components, global styles) unless it is on your list.
-- If you run the app or a dev server, use a free port; other agents are running theirs.
-- Don't ask questions. Make the call and write the reason in the commit body.
+- 只在你自己的 worktree 和分支中工作。不要合并、推送或触碰其他分支。
+- 只修改列表中的文件。如果必须改动其他文件，将改动保持在最小范围并在报告中说明。除非共享文件（设计令牌、共享组件、全局样式）就在你的列表中，否则绝不修改它们。
+- 如果需要运行应用或开发服务器，请使用空闲端口；其他 Agent 也在运行各自的实例。
+- 不要提问。自行做决定，并将理由写在提交正文（commit body）中。
 
-## Goal
+## 目标
 
-Fix your friction entries so the target feels fast, stable and polished. Follow the project's own rules first. Where they say nothing, use these:
+修复分配给你的体验摩擦条目，让该目标给人的感受快速、稳定且精致。优先遵循项目自身的规范；若项目未做规定，则遵循以下准则：
 
-- **Perceived latency:** every click or key shows a visible change within 100 ms. Anything slower than 1 s gets a loading state shaped like the content (no spinner), sized so nothing jumps when the real content arrives.
-- **No layout shift:** hover, state changes and loading never move other elements.
-- **Stable identity:** an item keeps its size and position across states. Changing numbers use tabular numerals.
-- **Design tokens:** use the project's colors, spacing, radii, type and timings. A hardcoded value that a token already covers is a bug.
-- **Frequency-gated motion:** anything used many times a day doesn't animate (shortcuts, keyboard-opened menus, tab switches). Hover transitions run 150 ms or less.
-- **Spatial continuity:** animate only to show where something came from (a popover grows from its trigger) or that its state changed. Animate the result, not the wait.
-- **Easing:** enter and exit ease out, and exits are shorter than entrances. Never ease in.
-- **Interruptible:** new input redirects an animation, and rapid input never queues them up.
-- **Reduced motion:** with the system setting on, replace movement with a fade, or with nothing.
-- **Complete state coverage:** every state of what you touched works and looks right: empty, loading, error, offline, no permission, long content.
-- **Performance:** measure before and after with what the project has, or a simple timing if it has nothing. Don't make it slower. Animations stop using CPU once they end.
+- **感知延迟：** 每次点击或按键都要在 100 ms 内呈现可见反馈。耗时超过 1 s 的操作应展示与内容轮廓一致的加载状态（不使用旋转加载图标），且尺寸匹配，避免真实内容到达时发生跳动。
+- **无布局偏移：** 悬停、状态切换和加载过程绝不引起其他元素移位。
+- **稳定标识：** 元素在不同状态间保持尺寸和位置稳定。动态变化的数字使用等宽数字（tabular numerals）。
+- **设计令牌：** 使用项目定义的颜色、间距、圆角、字体排印和动画时序。凡是已有令牌覆盖却硬编码的值都视为 bug。
+- **按频率控制动效：** 每天使用多次的操作不做动画（快捷键、键盘打开的菜单、标签页切换）。悬停过渡时长不超过 150 ms。
+- **空间连续性：** 仅在需要表明元素来源（如浮层从触发按钮处展开）或状态发生变化时使用动画。为结果加动画，不为等待过程加动画。
+- **缓动曲线：** 进入和退出都采用缓出（ease-out），且退出时长短于进入时长。绝不使用缓入（ease-in）。
+- **可中断性：** 新输入会重定向正在进行的动画，快速输入绝不让动画排队堆积。
+- **减弱动态效果：** 当系统开启减弱动态效果设置时，将位移替换为淡入淡出，或完全取消动画。
+- **完整状态覆盖：** 你所改动部分的每一种状态都能正常工作且视觉无误：空状态、加载中、错误、离线、无权限、超长内容。
+- **性能：** 使用项目现有工具测量改动前后的数据；如果项目没有相关工具，则做简单计时。不要让性能变慢。动画结束后必须停止占用 CPU。
 
-## Checks
+## 检查
 
-- Run it and take before-and-after screenshots, plus one for each state you touched.
-- Follow the project's commit, changelog, test and lint rules. Run only the tests near the change.
-- Commit on your branch. If tests or lint won't pass, commit nothing and say why.
+- 实际运行并截取改动前后的对比截图，同时为每个你涉及的状态各截一张图。
+- 遵循项目的提交、变更日志、测试和 lint 规范。只运行与改动邻近的测试。
+- 在你的分支上提交。如果测试或 lint 未通过，不要提交任何内容，并说明原因。
 
-## Report
+## 报告
 
-- branch and files changed
-- each friction entry: fixed or not, and why
-- before-and-after numbers
-- screenshot paths
+- 分支及修改的文件
+- 每条体验摩擦：是否已修复及原因
+- 改动前后的数据
+- 截图路径

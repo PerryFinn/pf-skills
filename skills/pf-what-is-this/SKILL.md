@@ -1,21 +1,21 @@
 ---
 name: pf-what-is-this
-description: "What Is This — explain anything as a picture-first HTML page. Use when the user types /pf-what-is-this <topic>, or asks what something is / how it works and would be better served by big diagrams than by paragraphs."
+description: "这是什么 — 用以图为主的 HTML 页面解释任何主题。当用户输入 /pf-what-is-this <topic>，或询问某事物是什么 / 如何工作、且用大图讲解比用大段文字更合适时使用。"
 disable-model-invocation: true
 ---
 
 # pf-what-is-this
 
-Explain like I'm someone who knows nothing about this topic, using an HTML page with big pictures and few words.
+把我当作对这个主题一无所知的人来解释，使用一个以大图为主、文字精简的 HTML 页面。
 
-No Artifact tool in this environment: write a self-contained HTML file (inline SVG/CSS, no external deps) to a temp directory (e.g. `$TMPDIR` or `/tmp`), then `open` it.
+当前环境没有 Artifact 工具：将独立的自包含 HTML 文件（内联 SVG/CSS，无外部依赖）写入临时目录（如 `$TMPDIR` 或 `/tmp`），然后用 `open` 打开它。
 
-If the current context is not enough to explain the topic, gather enough context yourself before drawing. Every node in a diagram must be backed by evidence; never fabricate.
+如果当前上下文不足以解释该主题，先自行收集足够的上下文再开始作图。图中的每一个节点都必须有证据支撑，绝不凭空编造。
 
-Draw real diagrams in SVG, freely picking and combining whatever fits: flowchart, sequence diagram, state diagram, architecture/block diagram, C4, dependency graph, call graph, ER diagram, class diagram, DFD, swimlane, deployment diagram, timeline, Gantt, git graph, before/after comparison, bar/line chart, treemap, heatmap... If none fits, design your own — expression comes before templates. Tables are for enumerations only and don't count as diagrams.
+用 SVG 绘制真正的图示，自由选用并组合最合适的类型：流程图、时序图、状态图、架构/框图、C4 图、依赖图、调用图、ER 图、类图、数据流图（DFD）、泳道图、部署图、时间线、甘特图、Git 图、前后对比图、柱状/折线图、矩形树图（treemap）、热力图……如果都不合适，就自己设计——表达优先于模板。表格仅用于列举，不算图示。
 
-A diagram exists to make structure visible: who talks to whom, what causes what, what changes when. Draw each one in the shape the reader's eye already knows — boxes for parts, arrows for actions, lanes for actors, time flowing one way. Make each diagram read at two distances: at a glance only the backbone shows — a name per box, a verb per arrow, one path the eye can follow; the detail lives in a quieter layer of smaller, dimmer annotations that never competes with the backbone. Color like a print magazine: warm paper background, ink for text and lines, one muted accent doing all the pointing; status reads from marks and line weight, tinted from the same palette. One diagram, one point: when the content outgrows the shape, split it or summarize the tail — shrinking the type is never the answer. The test: someone who reads only the diagrams and captions still gets the whole story.
+图示的意义在于让结构可见：谁与谁通信、什么导致了什么、什么在何时发生变化。每张图都采用读者眼睛已经熟悉的视觉形态——方框表示部件，箭头表示动作，泳道表示参与者，时间单向流动。让每张图支持两个层次的阅读距离：一眼扫过去只显现主干——每个框一个名称、每条箭头一个动词、一条视线可以顺着走的路径；细节则放在更克制的层次里，用更小、更浅的标注呈现，绝不与主干争抢视线。像印刷杂志一样配色：暖纸色背景，墨色用于文字和线条，只用一种克制的强调色承担全部引导；状态通过标记和线宽来区分，色调取自同一套色板。一图只讲一个要点：当内容超出图形的承载范围时，就拆分图示或概括尾部内容——缩小字号绝不是解决办法。检验标准：只看图示和图注的人，依然能读懂整个来龙去脉。
 
-Give the page a wide content column with visible margins on both sides: diagrams span the column (each SVG gets a viewBox and `width:100%` so it scales with the window), prose sits in a narrower measure within it.
+给页面设置一个较宽的内容栏，并在左右两侧留出清晰可见的边距：图示横跨整个内容栏（每个 SVG 都设置 viewBox 和 `width:100%`，使其随窗口缩放），正文则放在其中更窄的行宽内。
 
-Match the user's language in the explanation. Keep technical terms, API names, CLI commands, and exact error strings verbatim in English.
+解释所用的语言与用户保持一致。技术术语、API 名称、CLI 命令以及精确的错误信息字符串保留英文原文。

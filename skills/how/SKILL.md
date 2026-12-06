@@ -1,21 +1,21 @@
 ---
 name: how
-description: "Use for \"how does X work\", code walkthroughs before changing something, and placement / ownership / layering questions (\"where should this live\", \"which package owns this\", \"is this the right layer\"). Explains subsystem architecture, runtime flow, onboarding mental models. Use why for motivation."
+description: "用于回答“X 是如何工作的”、修改前的代码走查，以及代码放置位置 / 归属 / 分层问题（“这应该放在哪”、“哪个包负责这个”、“这是否属于正确的分层”）。解释子系统架构、运行时流程和上手心智模型。如要了解设计动机，请使用 why。"
 disable-model-invocation: true
 ---
 
 # How
 
-Explore the codebase to answer "how does X work?" questions.
+探索代码库，回答“X 是如何工作的？”这类问题。
 
-If the scope is ambiguous, state your interpretation and explore. The user can redirect.
+如果范围不明确，先说明你的理解再进行探索。用户可以随时纠正方向。
 
-## 1. Explain
+## 1. 解释
 
-Spawn one read-only general-purpose subagent that explores and explains in one pass: `Task` with `subagent_type: generalPurpose` and `readonly: true` in Cursor, `Agent` in Claude Code (`subagent_type: general-purpose`), `task` in OpenCode (`subagent_type: general`), `spawn_agent` in Codex. If your harness has no subagent tool, as in Pi without an extension, do the exploring and writing yourself. Give it the user's question and this brief:
+启动一个只读的通用子 Agent，在单次执行中完成探索与解释：在 Cursor 中使用带有 `subagent_type: generalPurpose` 和 `readonly: true` 的 `Task`，在 Claude Code 中使用 `Agent`（`subagent_type: general-purpose`），在 OpenCode 中使用 `task`（`subagent_type: general`），在 Codex 中使用 `spawn_agent`。如果你的运行环境没有子 Agent 工具（例如未装扩展的 Pi），就由你自己完成探索与撰写。将用户的问题和以下简报交给它：
 
-> You are writing an architectural explanation for a senior engineer. Explore the codebase and write an explanation that a senior engineer unfamiliar with this area could read and walk away with a solid mental model. They should understand the architecture well enough to start working in it confidently. You have read-only access to the codebase.
+> 你正在为一名资深工程师撰写架构说明。请探索代码库并写出一份说明，使不熟悉这一领域的资深工程师读完后能够建立扎实的心智模型。他们应当对架构有足够清晰的理解，从而可以有把握地开始在其中开展工作。你对代码库只有只读权限。
 
-## 2. Present
+## 2. 呈现
 
-Present the subagent's output. Light edits for clarity or context from the conversation are fine. Do not substantially rewrite it.
+呈现子 Agent 的输出。为了清晰表达或结合当前对话上下文做轻微编辑是可以的，但不要进行大幅重写。

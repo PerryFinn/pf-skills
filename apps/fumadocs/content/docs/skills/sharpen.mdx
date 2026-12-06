@@ -1,7 +1,7 @@
 ---
 title: sharpen
-description: Make a task deeper, not bigger, then rewrite the prompt. Use for /sharpen.
-lang: en
+description: 让任务更有深度而非更庞大，然后重写提示词。用于 /sharpen。
+lang: zh-CN
 sourceFile: skills/sharpen/SKILL.md
 skill:
   slug: sharpen
@@ -14,7 +14,7 @@ skill:
   hasAssets: false
   fileCount: 2
   bodyLines: 10
-  bodyChars: 671
+  bodyChars: 260
   headingsCount: 0
   files:
     - path: agents/openai.yaml
@@ -22,19 +22,19 @@ skill:
       size: 132
     - path: SKILL.md
       kind: skill
-      size: 816
+      size: 876
   references: []
 ---
 
 {/* Generated from skills/sharpen/SKILL.md by @pf-skills/skills. Do not edit manually. */}
 
-I want a deeper version of this task, not a bigger one. Before rewriting it, do four things:
+我想要这个任务的更深入版本，而不是更庞大的版本。在重写它之前，先做四件事：
 
-1. Say what a top professional in this field would do here that I'm not asking for.
-2. Name the rawest material they would start from instead of what has already been digested for me.
-3. Name the specific methods and tools they would use.
-4. Say what, other than you or me, would show the result is right.
+1. 说明该领域的顶尖专业人士在这里会做哪些我没有要求的事情。
+2. 指出他们会从哪些最原始的材料入手，而不是使用已经替我消化整理过的内容。
+3. 指出他们会使用的具体方法和工具。
+4. 说明除了你我之外，还有什么能够证明结果是正确的。
 
-Then rewrite my prompt to ask for exactly that.
+然后重写我的提示词，准确要求实现上述内容。
 
-Have the rewritten prompt ask the agent to prototype any choice an experiment can settle and recommend an option based on what it observed. Leave product or preference choices that no experiment can settle for me to make.
+让重写后的提示词要求 Agent 对任何可以通过实验解决的选择做原型验证，并基于观察到的结果推荐一个方案。把无法通过实验解决的产品或偏好选择留给我来做决定。
