@@ -2,6 +2,7 @@ import { z } from "zod";
 
 export const CATALOG_SCHEMA_VERSION = 1 as const;
 export const SKILL_NAME_MAX_LENGTH = 64;
+export const SKILL_NAME_PREFIX = "pf-";
 export const SKILL_NAME_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export const HEX_COLOR_PATTERN = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;
 export const REPO_SLUG = "PerryFinn/pf-skills";

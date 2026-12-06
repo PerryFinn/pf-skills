@@ -1,11 +1,11 @@
 ---
-name: go-better
-description: "对该仓库中的产品进行一轮打磨：用并行子 Agent 修复最严重的体验摩擦，然后合并并推送。用于 /go-better。"
+name: pf-go-better
+description: "对该仓库中的产品进行一轮打磨：用并行子 Agent 修复最严重的体验摩擦，然后合并并推送。用于 /pf-go-better。"
 disable-model-invocation: true
 argument-hint: '[agents=3]'
 ---
 
-# go-better
+# pf-go-better
 
 每次运行即为一轮。你是协调者：负责规划、启动子 Agent、合并改动并维护日志。代码由子 Agent 编写。不要使用 AskUserQuestion；自行做出每项决策并记下理由。
 
@@ -23,7 +23,7 @@ argument-hint: '[agents=3]'
 
 - 当前检出目录必须位于某个分支上（不能处于 detached HEAD 状态）且工作区干净。如果不满足，立即停止并说明原因；不要 stash 或 reset 任何内容。
 - 如果基准分支配置了上游分支（upstream），先拉取更新。如果没有上游分支，本轮只在本地提交，不推送。
-- 清理此前中断运行遗留的残留项：名为 `go-better/*` 的 worktree 和分支，并将它们对应的目标放回待办积压中。
+- 清理此前中断运行遗留的残留项：名为 `go-better-*` 的 worktree 和分支，并将它们对应的目标放回待办积压中。
 
 ## 1. 首次运行：了解项目
 
@@ -52,7 +52,7 @@ argument-hint: '[agents=3]'
 
 ## 3. 并行派发
 
-为每个目标从基准分支切出一个新分支 `go-better/<short-name>` 并创建对应的 worktree。随后使用 Agent 工具为每个目标启动一个子 Agent，全部放在同一条消息中发起以便同时运行。不要指定模型（model）或推理强度（effort），使用默认配置。每个提示词包含：
+为每个目标从基准分支切出一个新分支 `go-better-<short-name>` 并创建对应的 worktree。随后使用 Agent 工具为每个目标启动一个子 Agent，全部放在同一条消息中发起以便同时运行。不要指定模型（model）或推理强度（effort），使用默认配置。每个提示词包含：
 
 - `${CLAUDE_SKILL_DIR}/subagent.md` 的内容
 - 对应的 worktree 路径和分支
@@ -70,7 +70,7 @@ argument-hint: '[agents=3]'
 3. 其他冲突：如果解决方案明确，则予以解决；否则跳过该分支，并将该目标放回待办积压中。
 4. 如果合并结果破坏了构建或测试，回滚（revert）该提交并推送该回滚提交。
 
-然后移除本轮创建的所有 worktree 和 `go-better/*` 分支。
+然后移除本轮创建的所有 worktree 和 `go-better-*` 分支。
 
 ## 5. 记录本轮结果
 

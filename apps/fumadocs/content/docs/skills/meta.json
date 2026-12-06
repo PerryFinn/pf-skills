@@ -2,19 +2,19 @@
   "title": "Skills",
   "pages": [
     "index",
-    "bro",
-    "go-better",
-    "how",
+    "pf-bro",
     "pf-cap",
     "pf-database-architect",
     "pf-external-issue-report",
+    "pf-go-better",
+    "pf-how",
     "pf-opt-doc-report",
     "pf-prune-tests",
+    "pf-reframe",
+    "pf-sharpen",
+    "pf-technical-writing",
+    "pf-unslop",
     "pf-what-is-this",
-    "reframe",
-    "sharpen",
-    "technical-writing",
-    "unslop",
-    "why"
+    "pf-why"
   ]
 }

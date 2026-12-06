@@ -117,13 +117,13 @@ describe("catalog and fumadocs generators", () => {
 		expect(cleanCheck.driftedFiles).toEqual([]);
 		expect(cleanCheck.staleFiles).toEqual([]);
 
-		writeFileSync(join(outDir, "bro.mdx"), "tampered", "utf8");
+		writeFileSync(join(outDir, "pf-bro.mdx"), "tampered", "utf8");
 		const driftedCheck = generateFumadocsSkillsDocs({
 			repoRoot,
 			outDir,
 			check: true,
 		});
-		expect(driftedCheck.driftedFiles).toEqual(["bro.mdx"]);
+		expect(driftedCheck.driftedFiles).toEqual(["pf-bro.mdx"]);
 	});
 
 	test("renders autolinks and preserves the targets of nested reference links", () => {

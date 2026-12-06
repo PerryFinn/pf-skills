@@ -1,32 +1,10 @@
 ---
-title: Reframe
-description: 教授操作者其正在构建内容的专家术语，从解决同一问题的相邻领域借用术语，然后用这些术语重写他们的描述。用于 /reframe。
-lang: zh-CN
-sourceFile: skills/reframe/SKILL.md
-skill:
-  slug: reframe
-  displayName: Reframe
-  namespace: general
-  invocationMode: explicit-only
-  disableModelInvocation: true
-  installCommand: npx skills add PerryFinn/pf-skills --skill reframe
-  hasReferences: false
-  hasAssets: false
-  fileCount: 2
-  bodyLines: 10
-  bodyChars: 431
-  headingsCount: 0
-  files:
-    - path: agents/openai.yaml
-      kind: openai-config
-      size: 132
-    - path: SKILL.md
-      kind: skill
-      size: 1461
-  references: []
+name: pf-reframe
+description: '教授操作者其正在构建内容的专家术语，从解决同一问题的相邻领域借用术语，然后用这些术语重写他们的描述。用于 /pf-reframe。'
+disable-model-invocation: true
 ---
 
-{/* Generated from skills/reframe/SKILL.md by @pf-skills/skills. Do not edit manually. */}
+# Reframe
 
 向操作者教授其正在构建内容的专家术语。从他们自己的文件、代码和描述出发，而不是从摘要出发。
 

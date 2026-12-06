@@ -1,6 +1,6 @@
 ---
-name: why
-description: "用于回答“为什么 X 是这样工作的”、“为什么我们选择了 Y”、设计理由、回归问题、事后复盘（postmortem）或有数据支撑的阈值。返回附带引用的决策与权衡解读。如要了解运行时行为，请使用 how。"
+name: pf-why
+description: "用于回答“为什么 X 是这样工作的”、“为什么我们选择了 Y”、设计理由、回归问题、事后复盘（postmortem）或有数据支撑的阈值。返回附带引用的决策与权衡解读。如要了解运行时行为，请使用 pf-how。"
 disable-model-invocation: true
 ---
 

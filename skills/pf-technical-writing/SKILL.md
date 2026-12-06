@@ -1,6 +1,6 @@
 ---
-name: technical-writing
-description: "分层技术写作规范：Diátaxis 结构、Google 开发者风格句式、STE 指令规则、Global English 句法。用于 /technical-writing，或在撰写或审查文档、RFC、README、PR 描述或提交信息时使用。"
+name: pf-technical-writing
+description: "分层技术写作规范：Diátaxis 结构、Google 开发者风格句式、STE 指令规则、Global English 句法。用于 /pf-technical-writing，或在撰写或审查文档、RFC、README、PR 描述或提交信息时使用。"
 disable-model-invocation: true
 ---
 
@@ -64,7 +64,7 @@ disable-model-invocation: true
 
 ## 语调与仓库特定约定
 
-- 对本技能涉及的每篇文档都应用 **unslop** 技能。该技能维护 AI 腔模式清单：AI 常用词、凑字废话、缓和语气的措辞、格式痕迹。
+- 对本技能涉及的每篇文档都应用 **pf-unslop** 技能。该技能维护 AI 腔模式清单：AI 常用词、凑字废话、缓和语气的措辞、格式痕迹。
 - PR 描述和提交信息也属于写作，除 Diátaxis 之外的所有层级规则均适用。PR 正文是一份审阅者在一分钟内就能读完的简报。不要直接粘贴 swarm 日志、SHA 列表或指标表格，而是提供链接。
 - 产品界面文案不属于文档，请遵循产品自身的文案规范。
 - 代码片段使用制表符（tab）缩进。写明真实路径。确保每一处数量统计或目录树描述在合入该提交时都准确无误，并附上重新生成它们的命令。

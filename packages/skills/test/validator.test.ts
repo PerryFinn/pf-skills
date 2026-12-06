@@ -35,7 +35,7 @@ describe("validator", () => {
 		expect(report.ok).toBe(true);
 	});
 
-	test("detects name mismatch, missing icon, broken links, policy drift, and README drift", () => {
+	test("detects missing pf- prefix, name mismatch, missing icon, broken links, policy drift, and README drift", () => {
 		const root = createFixtureRepo();
 		const skillDir = join(root, "skills", "bad-skill");
 		mkdirSync(join(skillDir, "agents"), { recursive: true });
@@ -86,6 +86,7 @@ describe("validator", () => {
 		const codes = new Set(report.errors.map((issue) => issue.code));
 
 		expect(report.ok).toBe(false);
+		expect(codes.has("MISSING_PF_PREFIX")).toBe(true);
 		expect(codes.has("NAME_MISMATCH")).toBe(true);
 		expect(codes.has("MISSING_ICON_ASSET")).toBe(true);
 		expect(codes.has("CODEX_POLICY_DRIFT")).toBe(true);

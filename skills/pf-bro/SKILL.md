@@ -1,5 +1,5 @@
 ---
-name: bro
+name: pf-bro
 description: 用直白的人话重述上一条消息，不使用行话。
 disable-model-invocation: true
 ---

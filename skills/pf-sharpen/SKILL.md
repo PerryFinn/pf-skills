@@ -1,6 +1,6 @@
 ---
-name: sharpen
-description: '让任务更有深度而非更庞大，然后重写提示词。用于 /sharpen。'
+name: pf-sharpen
+description: '让任务更有深度而非更庞大，然后重写提示词。用于 /pf-sharpen。'
 disable-model-invocation: true
 ---
 

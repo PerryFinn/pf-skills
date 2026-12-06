@@ -11,6 +11,7 @@ import {
 import {
 	SKILL_NAME_MAX_LENGTH,
 	SKILL_NAME_PATTERN,
+	SKILL_NAME_PREFIX,
 	type ValidationIssue,
 } from "./schema";
 
@@ -18,7 +19,13 @@ const README_SKILL_LINK_REGEX =
 	/\]\(\.?\/?skills\/([^/\s)]+)\/SKILL\.md(?:#[^)\s]*)?\)/g;
 const TRAILING_SLASH_REGEX = /\/$/;
 
-export interface ValidateSkillsOptions extends LoadSkillsOptions {
+export interface ValidateSkillOptions {
+	requirePfPrefix?: boolean;
+}
+
+export interface ValidateSkillsOptions
+	extends LoadSkillsOptions,
+		ValidateSkillOptions {
 	checkReadme?: boolean;
 	readmePath?: string;
 }
@@ -53,7 +60,8 @@ function resolveInsideSkill(
 
 function validateSkillNaming(
 	skill: LoadedSkillDirectory,
-	issues: ValidationIssue[]
+	issues: ValidationIssue[],
+	requirePfPrefix: boolean
 ): void {
 	const skillFile = `skills/${skill.slug}/SKILL.md`;
 	if (
@@ -66,6 +74,16 @@ function validateSkillNaming(
 			skill: skill.slug,
 			file: `skills/${skill.slug}`,
 			message: `Folder name "${skill.slug}" must match ${SKILL_NAME_PATTERN.source} and be at most ${SKILL_NAME_MAX_LENGTH} characters`,
+		});
+	}
+
+	if (requirePfPrefix && !skill.slug.startsWith(SKILL_NAME_PREFIX)) {
+		issues.push({
+			code: "MISSING_PF_PREFIX",
+			severity: "error",
+			skill: skill.slug,
+			file: `skills/${skill.slug}`,
+			message: `Folder name "${skill.slug}" must start with "${SKILL_NAME_PREFIX}"`,
 		});
 	}
 
@@ -237,9 +255,12 @@ function validateSingleMarkdownFileLinks(
 	}
 }
 
-export function validateSkill(skill: LoadedSkillDirectory): ValidationIssue[] {
+export function validateSkill(
+	skill: LoadedSkillDirectory,
+	options: ValidateSkillOptions = {}
+): ValidationIssue[] {
 	const issues: ValidationIssue[] = [];
-	validateSkillNaming(skill, issues);
+	validateSkillNaming(skill, issues, options.requirePfPrefix ?? true);
 	validateOpenAiConfig(skill, issues);
 	validateMarkdownLinks(skill, issues);
 	return issues;
@@ -305,8 +326,9 @@ export function validateAllSkills(
 	const { repoRoot, skills } = loadAllSkills(options);
 	const issues: ValidationIssue[] = [];
 
+	const requirePfPrefix = options.requirePfPrefix ?? true;
 	for (const skill of skills) {
-		issues.push(...validateSkill(skill));
+		issues.push(...validateSkill(skill, { requirePfPrefix }));
 	}
 
 	const shouldCheckReadme = options.checkReadme ?? true;

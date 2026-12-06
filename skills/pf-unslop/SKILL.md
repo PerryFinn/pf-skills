@@ -1,32 +1,10 @@
 ---
-title: Unslop
+name: pf-unslop
 description: 清除任意文本中的 AI 写作痕迹。
-lang: zh-CN
-sourceFile: skills/unslop/SKILL.md
-skill:
-  slug: unslop
-  displayName: Unslop
-  namespace: general
-  invocationMode: explicit-only
-  disableModelInvocation: true
-  installCommand: npx skills add PerryFinn/pf-skills --skill unslop
-  hasReferences: false
-  hasAssets: false
-  fileCount: 2
-  bodyLines: 30
-  bodyChars: 1320
-  headingsCount: 0
-  files:
-    - path: agents/openai.yaml
-      kind: openai-config
-      size: 132
-    - path: SKILL.md
-      kind: skill
-      size: 2993
-  references: []
+disable-model-invocation: true
 ---
 
-{/* Generated from skills/unslop/SKILL.md by @pf-skills/skills. Do not edit manually. */}
+# Unslop
 
 编辑文本以消除 AI 写作模式。按下列模式逐一扫描，然后重写。保留原意，并契合预期的语气。
 
