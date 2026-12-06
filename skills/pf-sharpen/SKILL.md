@@ -1,10 +1,10 @@
 ---
 name: pf-sharpen
-description: '让任务更有深度而非更庞大，然后重写提示词。用于 /pf-sharpen。'
+description: 让任务更有深度而非更庞大，然后重写提示词。用于 /pf-sharpen。
 disable-model-invocation: true
 ---
 
-# Sharpen
+# 深化任务提示词
 
 我想要这个任务的更深入版本，而不是更庞大的版本。在重写它之前，先做四件事：
 

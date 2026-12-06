@@ -4,7 +4,7 @@ description: 清除任意文本中的 AI 写作痕迹。
 disable-model-invocation: true
 ---
 
-# Unslop
+# 清除 AI 写作腔
 
 编辑文本以消除 AI 写作模式。按下列模式逐一扫描，然后重写。保留原意，并契合预期的语气。
 

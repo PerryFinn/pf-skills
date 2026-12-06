@@ -1,11 +1,11 @@
 ---
 name: pf-go-better
-description: "对该仓库中的产品进行一轮打磨：用并行子 Agent 修复最严重的体验摩擦，然后合并并推送。用于 /pf-go-better。"
+description: 对该仓库中的产品进行一轮打磨：用并行子 Agent 修复最严重的体验摩擦，然后合并并推送。用于 /pf-go-better。
 disable-model-invocation: true
 argument-hint: '[agents=3]'
 ---
 
-# pf-go-better
+# 产品并行打磨
 
 每次运行即为一轮。你是协调者：负责规划、启动子 Agent、合并改动并维护日志。代码由子 Agent 编写。不要使用 AskUserQuestion；自行做出每项决策并记下理由。
 

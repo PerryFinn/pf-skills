@@ -1,10 +1,10 @@
 ---
 name: pf-what-is-this
-description: "这是什么 — 用以图为主的 HTML 页面解释任何主题。当用户输入 /pf-what-is-this <topic>，或询问某事物是什么 / 如何工作、且用大图讲解比用大段文字更合适时使用。"
+description: 这是什么 — 用以图为主的 HTML 页面解释任何主题。当用户输入 /pf-what-is-this <topic>，或询问某事物是什么 / 如何工作、且用大图讲解比用大段文字更合适时使用。
 disable-model-invocation: true
 ---
 
-# pf-what-is-this
+# 概念图解
 
 把我当作对这个主题一无所知的人来解释，使用一个以大图为主、文字精简的 HTML 页面。
 

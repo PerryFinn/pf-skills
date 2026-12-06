@@ -1,6 +1,6 @@
 ---
 name: pf-technical-writing
-description: "分层技术写作规范：Diátaxis 结构、Google 开发者风格句式、STE 指令规则、Global English 句法。用于 /pf-technical-writing，或在撰写或审查文档、RFC、README、PR 描述或提交信息时使用。"
+description: 分层技术写作规范：Diátaxis 结构、Google 开发者风格句式、STE 指令规则、Global English 句法。用于 /pf-technical-writing，或在撰写或审查文档、RFC、README、PR 描述或提交信息时使用。
 disable-model-invocation: true
 ---
 

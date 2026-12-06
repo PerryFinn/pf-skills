@@ -1,10 +1,10 @@
 ---
 name: pf-reframe
-description: '教授操作者其正在构建内容的专家术语，从解决同一问题的相邻领域借用术语，然后用这些术语重写他们的描述。用于 /pf-reframe。'
+description: 教授操作者其正在构建内容的专家术语，从解决同一问题的相邻领域借用术语，然后用这些术语重写他们的描述。用于 /pf-reframe。
 disable-model-invocation: true
 ---
 
-# Reframe
+# 领域术语重构
 
 向操作者教授其正在构建内容的专家术语。从他们自己的文件、代码和描述出发，而不是从摘要出发。
 
