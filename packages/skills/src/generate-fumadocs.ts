@@ -48,7 +48,6 @@ export interface SkillFrontmatterMeta {
 	iconDataUri?: string;
 	installCommand: string;
 	invocationMode: SkillRecord["invocationMode"];
-	namespace: SkillRecord["namespace"];
 	references: {
 		path: string;
 		slug: string;
@@ -250,8 +249,7 @@ function renderSkillsIndexMdx(catalog: SkillCatalog): string {
 	const rows = catalog.skills.map((skill) => {
 		const modeLabel =
 			skill.invocationMode === "explicit-only" ? "显式调用" : "自动 / 显式";
-		const nsLabel = skill.namespace === "pf" ? "`pf`" : "`general`";
-		return `| [\`${skill.slug}\`](/docs/skills/${skill.slug}) | ${nsLabel} | ${modeLabel} | ${escapeTableCell(skill.shortDescription)} |`;
+		return `| [\`${skill.slug}\`](/docs/skills/${skill.slug}) | ${modeLabel} | ${escapeTableCell(skill.shortDescription)} |`;
 	});
 
 	return `${frontmatter}
@@ -268,8 +266,8 @@ npx skills add ${REPO_SLUG}
 
 ## 技能一览
 
-| 技能 | 分类 | 触发策略 | 简介 |
-| --- | --- | --- | --- |
+| 技能 | 触发策略 | 简介 |
+| --- | --- | --- |
 ${rows.join("\n")}
 `;
 }
@@ -322,7 +320,6 @@ function buildSkillFrontmatterMeta(
 	const meta: SkillFrontmatterMeta = {
 		slug: skill.slug,
 		displayName: skill.displayName,
-		namespace: skill.namespace,
 		invocationMode: skill.invocationMode,
 		disableModelInvocation: skill.disableModelInvocation,
 		installCommand: skill.installCommand,

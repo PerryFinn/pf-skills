@@ -60,8 +60,6 @@ export const openAiYamlSchema = z
 	})
 	.passthrough();
 
-export const skillNamespaceSchema = z.enum(["pf", "general"]);
-
 export const skillInvocationModeSchema = z.enum([
 	"explicit-only",
 	"model-or-explicit",
@@ -101,7 +99,6 @@ export const skillSummarySchema = z.object({
 	displayName: z.string(),
 	description: z.string(),
 	shortDescription: z.string(),
-	namespace: skillNamespaceSchema,
 	invocationMode: skillInvocationModeSchema,
 	disableModelInvocation: z.boolean(),
 	allowImplicitInvocation: z.boolean(),
@@ -131,7 +128,6 @@ export const skillCatalogSchema = z.object({
 
 export const skillFilterSchema = z.object({
 	query: z.string().trim().optional(),
-	namespace: skillNamespaceSchema.optional(),
 	invocationMode: skillInvocationModeSchema.optional(),
 });
 
@@ -168,7 +164,6 @@ export type SkillFrontmatter = z.infer<typeof skillFrontmatterSchema>;
 export type OpenAiInterface = z.infer<typeof openAiInterfaceSchema>;
 export type OpenAiPolicy = z.infer<typeof openAiPolicySchema>;
 export type OpenAiYaml = z.infer<typeof openAiYamlSchema>;
-export type SkillNamespace = z.infer<typeof skillNamespaceSchema>;
 export type SkillInvocationMode = z.infer<typeof skillInvocationModeSchema>;
 export type SkillFileKind = z.infer<typeof skillFileKindSchema>;
 export type SkillHeading = z.infer<typeof skillHeadingSchema>;

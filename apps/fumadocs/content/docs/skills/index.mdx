@@ -16,19 +16,19 @@ npx skills add PerryFinn/pf-skills
 
 ## 技能一览
 
-| 技能 | 分类 | 触发策略 | 简介 |
-| --- | --- | --- | --- |
-| [`pf-bro`](/docs/skills/pf-bro) | `pf` | 显式调用 | 用直白的人话重述上一条消息，不使用行话。 |
-| [`pf-cap`](/docs/skills/pf-cap) | `pf` | 自动 / 显式 | 按变更目的拆分 Git 提交，可只提交或只推送已有提交，默认提交并推送。 |
-| [`pf-database-architect`](/docs/skills/pf-database-architect) | `pf` | 自动 / 显式 | 设计数据模型与租户隔离方案，编写、审查并验证 PostgreSQL 在线迁移。 |
-| [`pf-external-issue-report`](/docs/skills/pf-external-issue-report) | `pf` | 显式调用 | 将已有问题触发条件或故障边界的证据整理为可转交第三方处理的精简 Markdown 报告。适用于诊断报告、复现说明和对接方排查材料，由用户显式调用。 |
-| [`pf-go-better`](/docs/skills/pf-go-better) | `pf` | 显式调用 | 对该仓库中的产品进行一轮打磨：用并行子 Agent 修复最严重的体验摩擦，然后合并并推送。用于 /pf-go-better。 |
-| [`pf-how`](/docs/skills/pf-how) | `pf` | 显式调用 | 用于回答“X 是如何工作的”、修改前的代码走查，以及代码放置位置 / 归属 / 分层问题（“这应该放在哪”、“哪个包负责这个”、“这是否属于正确的分层”）。解释子系统架构、运行时流程和上手心智模型。如要了解设计动机，请使用 pf-why。 |
-| [`pf-opt-doc-report`](/docs/skills/pf-opt-doc-report) | `pf` | 显式调用 | 整理优化背景、问题分析、方案取舍和量化效果，沿用目标环境的文档组织方式 |
-| [`pf-prune-tests`](/docs/skills/pf-prune-tests) | `pf` | 显式调用 | 识别并清理重复覆盖、无法检出回归或过度依赖实现细节的测试 |
-| [`pf-reframe`](/docs/skills/pf-reframe) | `pf` | 显式调用 | 教授操作者其正在构建内容的专家术语，从解决同一问题的相邻领域借用术语，然后用这些术语重写他们的描述。用于 /pf-reframe。 |
-| [`pf-sharpen`](/docs/skills/pf-sharpen) | `pf` | 显式调用 | 让任务更有深度而非更庞大，然后重写提示词。用于 /pf-sharpen。 |
-| [`pf-technical-writing`](/docs/skills/pf-technical-writing) | `pf` | 显式调用 | 分层技术写作规范：Diátaxis 结构、Google 开发者风格句式、STE 指令规则、Global English 句法。用于 /pf-technical-writing，或在撰写或审查文档、RFC、README、PR 描述或提交信息时使用。 |
-| [`pf-unslop`](/docs/skills/pf-unslop) | `pf` | 显式调用 | 清除任意文本中的 AI 写作痕迹。 |
-| [`pf-what-is-this`](/docs/skills/pf-what-is-this) | `pf` | 显式调用 | 这是什么 — 用以图为主的 HTML 页面解释任何主题。当用户输入 /pf-what-is-this \<topic\>，或询问某事物是什么 / 如何工作、且用大图讲解比用大段文字更合适时使用。 |
-| [`pf-why`](/docs/skills/pf-why) | `pf` | 显式调用 | 用于回答“为什么 X 是这样工作的”、“为什么我们选择了 Y”、设计理由、回归问题、事后复盘（postmortem）或有数据支撑的阈值。返回附带引用的决策与权衡解读。如要了解运行时行为，请使用 pf-how。 |
+| 技能 | 触发策略 | 简介 |
+| --- | --- | --- |
+| [`pf-bro`](/docs/skills/pf-bro) | 显式调用 | 用直白的人话重述上一条消息，不使用行话。 |
+| [`pf-cap`](/docs/skills/pf-cap) | 自动 / 显式 | 按变更目的拆分 Git 提交，可只提交或只推送已有提交，默认提交并推送。 |
+| [`pf-database-architect`](/docs/skills/pf-database-architect) | 自动 / 显式 | 设计数据模型与租户隔离方案，编写、审查并验证 PostgreSQL 在线迁移。 |
+| [`pf-external-issue-report`](/docs/skills/pf-external-issue-report) | 显式调用 | 将已有问题触发条件或故障边界的证据整理为可转交第三方处理的精简 Markdown 报告。适用于诊断报告、复现说明和对接方排查材料，由用户显式调用。 |
+| [`pf-go-better`](/docs/skills/pf-go-better) | 显式调用 | 对该仓库中的产品进行一轮打磨：用并行子 Agent 修复最严重的体验摩擦，然后合并并推送。用于 /pf-go-better。 |
+| [`pf-how`](/docs/skills/pf-how) | 显式调用 | 用于回答“X 是如何工作的”、修改前的代码走查，以及代码放置位置 / 归属 / 分层问题（“这应该放在哪”、“哪个包负责这个”、“这是否属于正确的分层”）。解释子系统架构、运行时流程和上手心智模型。如要了解设计动机，请使用 pf-why。 |
+| [`pf-opt-doc-report`](/docs/skills/pf-opt-doc-report) | 显式调用 | 整理优化背景、问题分析、方案取舍和量化效果，沿用目标环境的文档组织方式 |
+| [`pf-prune-tests`](/docs/skills/pf-prune-tests) | 显式调用 | 识别并清理重复覆盖、无法检出回归或过度依赖实现细节的测试 |
+| [`pf-reframe`](/docs/skills/pf-reframe) | 显式调用 | 教授操作者其正在构建内容的专家术语，从解决同一问题的相邻领域借用术语，然后用这些术语重写他们的描述。用于 /pf-reframe。 |
+| [`pf-sharpen`](/docs/skills/pf-sharpen) | 显式调用 | 让任务更有深度而非更庞大，然后重写提示词。用于 /pf-sharpen。 |
+| [`pf-technical-writing`](/docs/skills/pf-technical-writing) | 显式调用 | 分层技术写作规范：Diátaxis 结构、Google 开发者风格句式、STE 指令规则、Global English 句法。用于 /pf-technical-writing，或在撰写或审查文档、RFC、README、PR 描述或提交信息时使用。 |
+| [`pf-unslop`](/docs/skills/pf-unslop) | 显式调用 | 清除任意文本中的 AI 写作痕迹。 |
+| [`pf-what-is-this`](/docs/skills/pf-what-is-this) | 显式调用 | 这是什么 — 用以图为主的 HTML 页面解释任何主题。当用户输入 /pf-what-is-this \<topic\>，或询问某事物是什么 / 如何工作、且用大图讲解比用大段文字更合适时使用。 |
+| [`pf-why`](/docs/skills/pf-why) | 显式调用 | 用于回答“为什么 X 是这样工作的”、“为什么我们选择了 Y”、设计理由、回归问题、事后复盘（postmortem）或有数据支撑的阈值。返回附带引用的决策与权衡解读。如要了解运行时行为，请使用 pf-how。 |

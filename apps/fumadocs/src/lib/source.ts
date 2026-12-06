@@ -22,7 +22,6 @@ export const docsLlms = llms(source, {
 			const { skill } = page.data;
 			const metaLines = [
 				`- Skill ID: \`${skill.slug}\``,
-				`- Namespace: \`${skill.namespace}\``,
 				`- Invocation: ${
 					skill.invocationMode === "explicit-only"
 						? "explicit-only (`disable-model-invocation: true`)"

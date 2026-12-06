@@ -16,7 +16,6 @@ import {
 	type SkillFileEntry,
 	type SkillFileKind,
 	type SkillInvocationMode,
-	type SkillNamespace,
 	type SkillRecord,
 	type SkillReferenceDoc,
 } from "./schema";
@@ -303,9 +302,6 @@ export function toSkillRecord(loaded: LoadedSkillDirectory): SkillRecord {
 	const invocationMode: SkillInvocationMode = disableModelInvocation
 		? "explicit-only"
 		: "model-or-explicit";
-	const namespace: SkillNamespace = loaded.slug.startsWith("pf-")
-		? "pf"
-		: "general";
 	const displayName =
 		openAiInterface?.display_name ??
 		loaded.parsedSkill.firstH1 ??
@@ -322,7 +318,6 @@ export function toSkillRecord(loaded: LoadedSkillDirectory): SkillRecord {
 		displayName,
 		description: frontmatter.description,
 		shortDescription,
-		namespace,
 		invocationMode,
 		disableModelInvocation,
 		allowImplicitInvocation,

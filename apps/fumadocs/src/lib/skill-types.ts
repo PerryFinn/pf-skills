@@ -33,7 +33,6 @@ export interface SkillPageMeta {
 	iconDataUri?: string;
 	installCommand: string;
 	invocationMode: "explicit-only" | "model-or-explicit";
-	namespace: "general" | "pf";
 	references: SkillReferenceMeta[];
 	slug: string;
 }
@@ -57,7 +56,6 @@ export interface SkillCopyStrings {
 	linesCount: (count: number) => string;
 	modelOrExplicitBadge: string;
 	modelOrExplicitPolicyHint: string;
-	namespaceLabels: Record<SkillPageMeta["namespace"], string>;
 	packageFilesTitle: (count: number) => string;
 	referencesBadge: (count: number) => string;
 	referencesQuickJump: string;
@@ -93,10 +91,6 @@ const ZH_STRINGS: SkillCopyStrings = {
 	linesCount: (count) => `${count} 行`,
 	modelOrExplicitBadge: "自动 / 显式调用",
 	modelOrExplicitPolicyHint: "支持模型按场景自动选用",
-	namespaceLabels: {
-		pf: "pf · 个人工作流",
-		general: "general · 通用技能",
-	},
 	packageFilesTitle: (count) => `技能包文件清单（${count}）`,
 	referencesBadge: (count) => `${count} 篇参考文档`,
 	referencesQuickJump: "附带参考文档",
@@ -132,10 +126,6 @@ const EN_STRINGS: SkillCopyStrings = {
 	linesCount: (count) => `${count} ${count === 1 ? "line" : "lines"}`,
 	modelOrExplicitBadge: "Auto & Explicit",
 	modelOrExplicitPolicyHint: "Model may invoke automatically",
-	namespaceLabels: {
-		pf: "pf · Workflow",
-		general: "general · Utility",
-	},
 	packageFilesTitle: (count) => `Package files (${count})`,
 	referencesBadge: (count) =>
 		`${count} ${count === 1 ? "reference" : "references"}`,

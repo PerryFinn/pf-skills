@@ -60,12 +60,16 @@ describe("catalog and fumadocs generators", () => {
 
 		const catalog = buildCatalogFromDisk({ repoRoot });
 		const pfCap = findSkillBySlug(catalog, "pf-cap");
-		expect(pfCap?.namespace).toBe("pf");
 		expect(pfCap?.hasReferences).toBe(true);
 		expect(pfCap?.hasAssets).toBe(true);
 
-		const pfOnly = filterSkillSummaries(catalog, { namespace: "pf" });
-		expect(pfOnly.every((item) => item.namespace === "pf")).toBe(true);
+		const explicitOnly = filterSkillSummaries(catalog, {
+			invocationMode: "explicit-only",
+		});
+		expect(explicitOnly.length).toBeGreaterThan(0);
+		expect(
+			explicitOnly.every((item) => item.invocationMode === "explicit-only")
+		).toBe(true);
 
 		const migrationHits = filterSkillSummaries(catalog, {
 			query: "PostgreSQL",

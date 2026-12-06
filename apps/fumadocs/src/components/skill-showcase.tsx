@@ -18,8 +18,6 @@ import {
 	FileCodeIcon,
 	FileImageIcon,
 	FileTextIcon,
-	LayersIcon,
-	PackageIcon,
 	SettingsIcon,
 	SparklesIcon,
 	TerminalIcon,
@@ -539,7 +537,6 @@ export function SkillShowcase({
 
 	const t = getSkillCopyStrings(lang);
 	const isAutoCapable = skill.invocationMode === "model-or-explicit";
-	const isPf = skill.namespace === "pf";
 	const refHeadingAnchor = lang === "zh-CN" ? "#参考文档" : "#references";
 	const repoBaseUrl = `https://github.com/${gitConfig.user}/${gitConfig.repo}/blob/${gitConfig.branch}/skills/${skill.slug}`;
 	const accentStyle = skill.brandColor
@@ -551,21 +548,6 @@ export function SkillShowcase({
 			{/* Top badges + Fumadocs page actions */}
 			<div className="mb-4 flex flex-wrap items-center justify-between gap-3">
 				<div className="flex flex-wrap items-center gap-2">
-					<span
-						className={
-							isPf
-								? "inline-flex min-h-6 items-center gap-1.5 rounded-full border border-indigo-600/25 bg-indigo-500/10 px-2.5 py-0.5 font-medium text-indigo-700 text-xs dark:border-indigo-400/25 dark:text-indigo-300"
-								: "inline-flex min-h-6 items-center gap-1.5 rounded-full border border-fd-border bg-fd-secondary/80 px-2.5 py-0.5 font-medium text-fd-muted-foreground text-xs"
-						}
-					>
-						{isPf ? (
-							<LayersIcon className="size-3 shrink-0" />
-						) : (
-							<PackageIcon className="size-3 shrink-0" />
-						)}
-						<span>{t.namespaceLabels[skill.namespace]}</span>
-					</span>
-
 					<span
 						className={
 							isAutoCapable

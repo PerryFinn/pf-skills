@@ -18,7 +18,6 @@ const skillReferenceSchema = z.object({
 const skillPageMetaSchema = z.object({
 	slug: z.string(),
 	displayName: z.string(),
-	namespace: z.enum(["pf", "general"]),
 	invocationMode: z.enum(["explicit-only", "model-or-explicit"]),
 	disableModelInvocation: z.boolean(),
 	argumentHint: z.string().optional(),

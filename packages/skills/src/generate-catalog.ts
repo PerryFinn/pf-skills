@@ -50,7 +50,6 @@ export function toSkillSummary(record) {
 		displayName: record.displayName,
 		description: record.description,
 		shortDescription: record.shortDescription,
-		namespace: record.namespace,
 		invocationMode: record.invocationMode,
 		disableModelInvocation: record.disableModelInvocation,
 		allowImplicitInvocation: record.allowImplicitInvocation,
@@ -73,9 +72,6 @@ export function listSkillSummaries(filter = {}) {
 	const matched = [];
 
 	for (const skill of skillCatalog.skills) {
-		if (filter.namespace && skill.namespace !== filter.namespace) {
-			continue;
-		}
 		if (
 			filter.invocationMode &&
 			skill.invocationMode !== filter.invocationMode
