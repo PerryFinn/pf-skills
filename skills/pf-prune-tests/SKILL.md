@@ -4,6 +4,8 @@ description: 删去没有验证任何行为的测试。
 disable-model-invocation: true
 ---
 
+# 精简测试
+
 删去所有没有验证任何行为的测试。
 
 **1. 找出每个测试依赖什么**
