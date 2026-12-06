@@ -1,11 +1,11 @@
 ---
-title: 产品并行打磨
-description: 对该仓库中的产品进行一轮打磨：用并行子 Agent 修复最严重的体验摩擦，然后合并并推送。用于 /pf-go-better。
+title: pf-go-better
+description: 围绕当前项目执行一轮并行打磨，派发子 Agent 在独立 worktree 修复体验摩擦并逐个合并。
 lang: zh-CN
 sourceFile: skills/pf-go-better/SKILL.md
 skill:
   slug: pf-go-better
-  displayName: 产品并行打磨
+  displayName: pf-go-better
   invocationMode: explicit-only
   disableModelInvocation: true
   installCommand: npx skills add PerryFinn/pf-skills --skill pf-go-better
@@ -18,7 +18,7 @@ skill:
   files:
     - path: agents/openai.yaml
       kind: openai-config
-      size: 43
+      size: 361
     - path: SKILL.md
       kind: skill
       size: 5659
@@ -30,6 +30,7 @@ skill:
       title: subagent
       path: subagent.md
   argumentHint: "[agents=3]"
+  defaultPrompt: 使用 $pf-go-better 对当前项目执行一轮体验打磨，并行修复最突出的摩擦点并逐个合并。
 ---
 
 {/* Generated from skills/pf-go-better/SKILL.md by @pf-skills/skills. Do not edit manually. */}

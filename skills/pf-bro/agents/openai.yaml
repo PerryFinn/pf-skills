@@ -1,3 +1,8 @@
+interface:
+  display_name: "pf-bro"
+  short_description: "用直白自然的人话重述上一条回复，去掉术语和行话。"
+  default_prompt: "使用 $pf-bro 把上一条回复改写成直白简明的人话。"
+
 # Managed by @pf-skills/skills (codex-policy) from disable-model-invocation in SKILL.md.
 policy:
   allow_implicit_invocation: false

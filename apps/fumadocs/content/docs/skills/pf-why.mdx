@@ -1,12 +1,11 @@
 ---
-title: 设计动机溯源
-description: 用于回答“为什么 X 是这样工作的”、“为什么我们选择了
-  Y”、设计理由、回归问题、事后复盘（postmortem）或有数据支撑的阈值。返回附带引用的决策与权衡解读。如要了解运行时行为，请使用 pf-how。
+title: pf-why
+description: 从 Git 提交历史与 PR 讨论中还原设计动机、权衡取舍与演进原因，并附带原话引用。
 lang: zh-CN
 sourceFile: skills/pf-why/SKILL.md
 skill:
   slug: pf-why
-  displayName: 设计动机溯源
+  displayName: pf-why
   invocationMode: explicit-only
   disableModelInvocation: true
   installCommand: npx skills add PerryFinn/pf-skills --skill pf-why
@@ -19,11 +18,12 @@ skill:
   files:
     - path: agents/openai.yaml
       kind: openai-config
-      size: 132
+      size: 439
     - path: SKILL.md
       kind: skill
       size: 644
   references: []
+  defaultPrompt: 使用 $pf-why 查阅 Git 历史与 PR 讨论，还原目标改动的设计动机、权衡取舍与演进原因。
 ---
 
 {/* Generated from skills/pf-why/SKILL.md by @pf-skills/skills. Do not edit manually. */}

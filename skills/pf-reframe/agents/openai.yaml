@@ -1,3 +1,8 @@
+interface:
+  display_name: "pf-reframe"
+  short_description: "为正在构建的系统提炼领域专家术语、引入相邻领域类比，并用这些术语重写需求描述。"
+  default_prompt: "使用 $pf-reframe 结合当前项目与描述，提炼专家术语和相邻领域类比，并重写我的需求描述。"
+
 # Managed by @pf-skills/skills (codex-policy) from disable-model-invocation in SKILL.md.
 policy:
   allow_implicit_invocation: false

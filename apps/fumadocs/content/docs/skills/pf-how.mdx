@@ -1,13 +1,11 @@
 ---
-title: 原理与架构走查
-description: 用于回答“X 是如何工作的”、修改前的代码走查，以及代码放置位置 / 归属 /
-  分层问题（“这应该放在哪”、“哪个包负责这个”、“这是否属于正确的分层”）。解释子系统架构、运行时流程和上手心智模型。如要了解设计动机，请使用
-  pf-why。
+title: pf-how
+description: 探索代码库，从子系统架构、运行时流程和模块归属角度解释某项机制如何工作。
 lang: zh-CN
 sourceFile: skills/pf-how/SKILL.md
 skill:
   slug: pf-how
-  displayName: 原理与架构走查
+  displayName: pf-how
   invocationMode: explicit-only
   disableModelInvocation: true
   installCommand: npx skills add PerryFinn/pf-skills --skill pf-how
@@ -20,11 +18,12 @@ skill:
   files:
     - path: agents/openai.yaml
       kind: openai-config
-      size: 132
+      size: 424
     - path: SKILL.md
       kind: skill
       size: 1588
   references: []
+  defaultPrompt: 使用 $pf-how 探索当前代码库，说明目标模块的架构、运行时流程与职责分层。
 ---
 
 {/* Generated from skills/pf-how/SKILL.md by @pf-skills/skills. Do not edit manually. */}

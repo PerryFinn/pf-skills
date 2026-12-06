@@ -1,11 +1,11 @@
 ---
-title: 深化任务提示词
-description: 让任务更有深度而非更庞大，然后重写提示词。用于 /pf-sharpen。
+title: pf-sharpen
+description: 从专家视角深化任务深度、原始材料来源与验证方式，并重写提示词。
 lang: zh-CN
 sourceFile: skills/pf-sharpen/SKILL.md
 skill:
   slug: pf-sharpen
-  displayName: 深化任务提示词
+  displayName: pf-sharpen
   invocationMode: explicit-only
   disableModelInvocation: true
   installCommand: npx skills add PerryFinn/pf-skills --skill pf-sharpen
@@ -18,11 +18,12 @@ skill:
   files:
     - path: agents/openai.yaml
       kind: openai-config
-      size: 132
+      size: 417
     - path: SKILL.md
       kind: skill
       size: 905
   references: []
+  defaultPrompt: 使用 $pf-sharpen 分析这项任务的专家做法、原始材料与验证标准，并重写提示词。
 ---
 
 {/* Generated from skills/pf-sharpen/SKILL.md by @pf-skills/skills. Do not edit manually. */}

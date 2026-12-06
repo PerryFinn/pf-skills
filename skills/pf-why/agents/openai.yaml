@@ -1,3 +1,8 @@
+interface:
+  display_name: "pf-why"
+  short_description: "从 Git 提交历史与 PR 讨论中还原设计动机、权衡取舍与演进原因，并附带原话引用。"
+  default_prompt: "使用 $pf-why 查阅 Git 历史与 PR 讨论，还原目标改动的设计动机、权衡取舍与演进原因。"
+
 # Managed by @pf-skills/skills (codex-policy) from disable-model-invocation in SKILL.md.
 policy:
   allow_implicit_invocation: false

@@ -1,3 +1,8 @@
+interface:
+  display_name: "pf-how"
+  short_description: "探索代码库，从子系统架构、运行时流程和模块归属角度解释某项机制如何工作。"
+  default_prompt: "使用 $pf-how 探索当前代码库，说明目标模块的架构、运行时流程与职责分层。"
+
 # Managed by @pf-skills/skills (codex-policy) from disable-model-invocation in SKILL.md.
 policy:
   allow_implicit_invocation: false

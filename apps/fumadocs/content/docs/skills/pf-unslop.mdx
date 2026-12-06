@@ -1,11 +1,11 @@
 ---
-title: 清除 AI 写作腔
-description: 清除任意文本中的 AI 写作痕迹。
+title: pf-unslop
+description: 扫描并清除文本中的 AI 写作腔、套话与格式痕迹，保留原意和预期语气。
 lang: zh-CN
 sourceFile: skills/pf-unslop/SKILL.md
 skill:
   slug: pf-unslop
-  displayName: 清除 AI 写作腔
+  displayName: pf-unslop
   invocationMode: explicit-only
   disableModelInvocation: true
   installCommand: npx skills add PerryFinn/pf-skills --skill pf-unslop
@@ -18,11 +18,12 @@ skill:
   files:
     - path: agents/openai.yaml
       kind: openai-config
-      size: 132
+      size: 414
     - path: SKILL.md
       kind: skill
       size: 3009
   references: []
+  defaultPrompt: 使用 $pf-unslop 扫描并重写这段文本，清除 AI 写作腔、套话与多余格式痕迹。
 ---
 
 {/* Generated from skills/pf-unslop/SKILL.md by @pf-skills/skills. Do not edit manually. */}

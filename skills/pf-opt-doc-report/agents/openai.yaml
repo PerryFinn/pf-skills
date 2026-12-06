@@ -1,7 +1,7 @@
 # 技能在客户端界面中的展示与调用入口。
 interface:
   # 技能列表和标签中显示的名称。
-  display_name: "记录工程优化"
+  display_name: "pf-opt-doc-report"
   # 技能列表中的简短说明，供用户快速了解用途。
   short_description: "整理优化背景、问题分析、方案取舍和量化效果，沿用目标环境的文档组织方式"
   # 界面调用时提供的默认起始提示语；具体执行规则定义在 SKILL.md 中。

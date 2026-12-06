@@ -1,12 +1,11 @@
 ---
-title: 技术写作
-description: 分层技术写作规范：Diátaxis 结构、Google 开发者风格句式、STE 指令规则、Global English 句法。用于
-  /pf-technical-writing，或在撰写或审查文档、RFC、README、PR 描述或提交信息时使用。
+title: pf-technical-writing
+description: 按分层技术写作规范（Diátaxis、Google 风格、STE、Global English）撰写或审查技术文档、RFC、PR 与提交信息。
 lang: zh-CN
 sourceFile: skills/pf-technical-writing/SKILL.md
 skill:
   slug: pf-technical-writing
-  displayName: 技术写作
+  displayName: pf-technical-writing
   invocationMode: explicit-only
   disableModelInvocation: true
   installCommand: npx skills add PerryFinn/pf-skills --skill pf-technical-writing
@@ -19,11 +18,12 @@ skill:
   files:
     - path: agents/openai.yaml
       kind: openai-config
-      size: 132
+      size: 452
     - path: SKILL.md
       kind: skill
       size: 5134
   references: []
+  defaultPrompt: 使用 $pf-technical-writing 按分层技术写作规范撰写或审查当前文档。
 ---
 
 {/* Generated from skills/pf-technical-writing/SKILL.md by @pf-skills/skills. Do not edit manually. */}

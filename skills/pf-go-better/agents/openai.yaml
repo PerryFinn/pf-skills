@@ -1,2 +1,7 @@
+interface:
+  display_name: "pf-go-better"
+  short_description: "围绕当前项目执行一轮并行打磨，派发子 Agent 在独立 worktree 修复体验摩擦并逐个合并。"
+  default_prompt: "使用 $pf-go-better 对当前项目执行一轮体验打磨，并行修复最突出的摩擦点并逐个合并。"
+
 policy:
   allow_implicit_invocation: false

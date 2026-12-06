@@ -1,3 +1,8 @@
+interface:
+  display_name: "pf-technical-writing"
+  short_description: "按分层技术写作规范（Diátaxis、Google 风格、STE、Global English）撰写或审查技术文档、RFC、PR 与提交信息。"
+  default_prompt: "使用 $pf-technical-writing 按分层技术写作规范撰写或审查当前文档。"
+
 # Managed by @pf-skills/skills (codex-policy) from disable-model-invocation in SKILL.md.
 policy:
   allow_implicit_invocation: false

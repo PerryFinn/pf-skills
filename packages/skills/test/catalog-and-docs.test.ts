@@ -111,7 +111,9 @@ describe("catalog and fumadocs generators", () => {
 		expect(pfCapMdx).not.toContain("## 安装与元信息");
 
 		const indexMdx = readFileSync(join(outDir, "index.mdx"), "utf8");
-		expect(indexMdx).toContain("\\<topic\\>");
+		expect(indexMdx).toContain(
+			"[`pf-what-is-this`](/docs/skills/pf-what-is-this)"
+		);
 
 		const cleanCheck = generateFumadocsSkillsDocs({
 			repoRoot,
@@ -138,7 +140,7 @@ describe("catalog and fumadocs generators", () => {
 		mkdirSync(referenceDir, { recursive: true });
 		writeFileSync(
 			join(skillDir, "SKILL.md"),
-			"---\nname: demo\ndescription: Demo\n---\n# Demo\n\n## Usage\n\n<https://example.com/a_(b)>\n\n`<https://example.com>`\n\n[Guide](references/nested/guide.md)\n\n[Details](references/nested/guide.md#details)\n"
+			'---\nname: demo\ndescription: "Demo <topic> with {var} | pipe"\n---\n# Demo\n\n## Usage\n\n<https://example.com/a_(b)>\n\n`<https://example.com>`\n\n[Guide](references/nested/guide.md)\n\n[Details](references/nested/guide.md#details)\n'
 		);
 		writeFileSync(
 			join(referenceDir, "guide.md"),
@@ -146,6 +148,8 @@ describe("catalog and fumadocs generators", () => {
 		);
 
 		generateFumadocsSkillsDocs({ repoRoot, outDir });
+		const indexMdx = readFileSync(join(outDir, "index.mdx"), "utf8");
+		expect(indexMdx).toContain("Demo \\<topic\\> with \\{var\\} \\| pipe");
 		const mdx = readFileSync(join(outDir, "demo.mdx"), "utf8");
 		const sourceUrl =
 			"https://github.com/PerryFinn/pf-skills/blob/main/skills/demo";

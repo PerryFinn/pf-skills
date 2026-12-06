@@ -1,11 +1,11 @@
 ---
-title: 领域术语重构
-description: 教授操作者其正在构建内容的专家术语，从解决同一问题的相邻领域借用术语，然后用这些术语重写他们的描述。用于 /pf-reframe。
+title: pf-reframe
+description: 为正在构建的系统提炼领域专家术语、引入相邻领域类比，并用这些术语重写需求描述。
 lang: zh-CN
 sourceFile: skills/pf-reframe/SKILL.md
 skill:
   slug: pf-reframe
-  displayName: 领域术语重构
+  displayName: pf-reframe
   invocationMode: explicit-only
   disableModelInvocation: true
   installCommand: npx skills add PerryFinn/pf-skills --skill pf-reframe
@@ -18,11 +18,12 @@ skill:
   files:
     - path: agents/openai.yaml
       kind: openai-config
-      size: 132
+      size: 456
     - path: SKILL.md
       kind: skill
       size: 1476
   references: []
+  defaultPrompt: 使用 $pf-reframe 结合当前项目与描述，提炼专家术语和相邻领域类比，并重写我的需求描述。
 ---
 
 {/* Generated from skills/pf-reframe/SKILL.md by @pf-skills/skills. Do not edit manually. */}

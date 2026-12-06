@@ -1,3 +1,8 @@
+interface:
+  display_name: "pf-sharpen"
+  short_description: "从专家视角深化任务深度、原始材料来源与验证方式，并重写提示词。"
+  default_prompt: "使用 $pf-sharpen 分析这项任务的专家做法、原始材料与验证标准，并重写提示词。"
+
 # Managed by @pf-skills/skills (codex-policy) from disable-model-invocation in SKILL.md.
 policy:
   allow_implicit_invocation: false

@@ -1,3 +1,4 @@
 interface:
   display_name: 'pf-database-architect'
   short_description: '设计数据模型与租户隔离方案，编写、审查并验证 PostgreSQL 在线迁移。'
+  default_prompt: '使用 $pf-database-architect 设计或审查当前项目的数据库结构，并编写可验证的迁移脚本。'

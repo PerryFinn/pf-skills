@@ -1,11 +1,11 @@
 ---
-title: 人话重述
-description: 用直白的人话重述上一条消息，不使用行话。
+title: pf-bro
+description: 用直白自然的人话重述上一条回复，去掉术语和行话。
 lang: zh-CN
 sourceFile: skills/pf-bro/SKILL.md
 skill:
   slug: pf-bro
-  displayName: 人话重述
+  displayName: pf-bro
   invocationMode: explicit-only
   disableModelInvocation: true
   installCommand: npx skills add PerryFinn/pf-skills --skill pf-bro
@@ -18,11 +18,12 @@ skill:
   files:
     - path: agents/openai.yaml
       kind: openai-config
-      size: 132
+      size: 352
     - path: SKILL.md
       kind: skill
       size: 285
   references: []
+  defaultPrompt: 使用 $pf-bro 把上一条回复改写成直白简明的人话。
 ---
 
 {/* Generated from skills/pf-bro/SKILL.md by @pf-skills/skills. Do not edit manually. */}

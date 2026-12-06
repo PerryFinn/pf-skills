@@ -1,3 +1,8 @@
+interface:
+  display_name: "pf-unslop"
+  short_description: "扫描并清除文本中的 AI 写作腔、套话与格式痕迹，保留原意和预期语气。"
+  default_prompt: "使用 $pf-unslop 扫描并重写这段文本，清除 AI 写作腔、套话与多余格式痕迹。"
+
 # Managed by @pf-skills/skills (codex-policy) from disable-model-invocation in SKILL.md.
 policy:
   allow_implicit_invocation: false

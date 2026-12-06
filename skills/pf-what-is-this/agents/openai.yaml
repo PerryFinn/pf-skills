@@ -1,2 +1,7 @@
+interface:
+  display_name: "pf-what-is-this"
+  short_description: "生成以 SVG 大图为主、文字精简的独立 HTML 页面，通俗图解任意概念或系统。"
+  default_prompt: "使用 $pf-what-is-this 生成一个以 SVG 图示为主、文字精简的独立 HTML 页面，图解我指定的主题。"
+
 policy:
   allow_implicit_invocation: false

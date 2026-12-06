@@ -1,11 +1,11 @@
 ---
-title: 第三方问题报告
-description: 将已有问题触发条件或故障边界的证据整理为可转交第三方处理的精简 Markdown 报告。适用于诊断报告、复现说明和对接方排查材料，由用户显式调用。
+title: pf-external-issue-report
+description: 将问题触发条件与排查证据整理为精简、脱敏、可转交第三方处理的 Markdown 报告。
 lang: zh-CN
 sourceFile: skills/pf-external-issue-report/SKILL.md
 skill:
   slug: pf-external-issue-report
-  displayName: 第三方问题报告
+  displayName: pf-external-issue-report
   invocationMode: explicit-only
   disableModelInvocation: true
   installCommand: npx skills add PerryFinn/pf-skills --skill pf-external-issue-report
@@ -18,11 +18,12 @@ skill:
   files:
     - path: agents/openai.yaml
       kind: openai-config
-      size: 148
+      size: 499
     - path: SKILL.md
       kind: skill
       size: 3014
   references: []
+  defaultPrompt: 使用 $pf-external-issue-report 将当前问题的现象、关键证据和最小复现整理为可转交第三方处理的 Markdown 报告。
 ---
 
 {/* Generated from skills/pf-external-issue-report/SKILL.md by @pf-skills/skills. Do not edit manually. */}
