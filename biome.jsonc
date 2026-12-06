@@ -3,7 +3,8 @@
   "extends": [
     "ultracite/biome/core",
     "ultracite/biome/react",
-    "ultracite/biome/tanstack"
+    "ultracite/biome/tanstack",
+    "ultracite/biome/astro"
   ],
   "vcs": {
     "enabled": false,
@@ -21,6 +22,7 @@
       "!**/.zed",
       "!**/.vscode",
       "!**/routeTree.gen.ts",
+      "!apps/web/src/env.ts",
       "!**/src-tauri",
       "!**/.nuxt",
       "!bts.jsonc",
@@ -75,5 +77,20 @@
     "parser": {
       "tailwindDirectives": true
     }
-  }
+  },
+  "overrides": [
+    {
+      "includes": ["**/*.astro"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noUnusedVariables": "off"
+          },
+          "style": {
+            "useFilenamingConvention": "off"
+          }
+        }
+      }
+    }
+  ]
 }
