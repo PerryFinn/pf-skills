@@ -1,1 +1,8 @@
 bunx lint-staged
+
+staged_dir=$(mktemp -d)
+trap 'rm -rf "$staged_dir"' EXIT
+git checkout-index --all --ignore-skip-worktree-bits --prefix="$staged_dir/"
+ln -s "$PWD/node_modules" "$staged_dir/node_modules"
+ln -s "$PWD/packages/skills/node_modules" "$staged_dir/packages/skills/node_modules"
+(cd "$staged_dir" && bun run skills:check)
