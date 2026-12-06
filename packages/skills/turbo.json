@@ -1,0 +1,14 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "build": {
+      "inputs": ["$TURBO_DEFAULT$", "../../skills/**", "../../README.md"],
+      "outputs": ["dist/**"]
+    },
+    "check-types": {
+      "inputs": ["$TURBO_DEFAULT$", "../../skills/**"],
+      "outputs": ["dist/**"]
+    }
+  }
+}

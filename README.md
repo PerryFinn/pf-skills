@@ -37,7 +37,7 @@ pf-skills/
 ├── apps/
 │   ├── web/       # Web 应用（TanStack Start）
 │   └── fumadocs/  # 文档站（Astro + Fumadocs）
-└── packages/      # 共享包（api / ui / config）
+└── packages/      # 共享包（api / skills / ui / config）
 ```
 
 ## 本地开发
@@ -48,5 +48,6 @@ pf-skills/
 bun install        # 安装依赖并生成环境变量类型
 bun run dev        # 启动开发服务（Web: :3001 / Docs: :4000）
 bun run check      # 代码检查（bun run fix 自动修复）
+bun run skills:check # 校验技能、Codex 策略、README 与 Fumadocs 文档同步
 bun run build      # 构建全仓
 ```

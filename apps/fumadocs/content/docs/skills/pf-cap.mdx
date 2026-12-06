@@ -1,0 +1,234 @@
+---
+title: pf-cap
+description: 按变更目的拆分 Git 提交，可只提交或只推送已有提交，默认提交并推送。
+lang: zh-CN
+sourceFile: skills/pf-cap/SKILL.md
+skill:
+  slug: pf-cap
+  displayName: pf-cap
+  namespace: pf
+  invocationMode: model-or-explicit
+  disableModelInvocation: false
+  installCommand: npx skills add PerryFinn/pf-skills --skill pf-cap
+  hasReferences: true
+  hasAssets: true
+  fileCount: 5
+  bodyLines: 30
+  bodyChars: 1129
+  headingsCount: 4
+  files:
+    - path: agents/openai.yaml
+      kind: openai-config
+      size: 330
+    - path: assets/git.svg
+      kind: asset
+      size: 1054
+    - path: references/commit-conventions.md
+      kind: reference
+      size: 4524
+    - path: references/commit-splitting.md
+      kind: reference
+      size: 2171
+    - path: SKILL.md
+      kind: skill
+      size: 3108
+  references:
+    - slug: commit-conventions
+      title: 提交规范
+      path: references/commit-conventions.md
+    - slug: commit-splitting
+      title: 提交拆分原则
+      path: references/commit-splitting.md
+  defaultPrompt: 使用 $pf-cap 提交当前改动并推送到远端分支。
+  brandColor: "#F03C2E"
+  iconDataUri: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MnB0IiBoZWlnaHQ9IjkycHQiIHZpZXdCb3g9IjAgMCA3OCA3OCI+CiAgPHRpdGxlPkdpdDwvdGl0bGU+CiAgPG1ldGFkYXRhPgogICAgR2l0IExvZ28gYnkgSmFzb24gTG9uZyAoaHR0cHM6Ly9naXQtc2NtLmNvbS9jb21tdW5pdHkvbG9nb3MpLgogICAgTGljZW5zZWQgdW5kZXIgQ0MgQlkgMy4wIChodHRwczovL2NyZWF0aXZlY29tbW9ucy5vcmcvbGljZW5zZXMvYnkvMy4wLykuCiAgPC9tZXRhZGF0YT4KICA8cGF0aCBmaWxsPSIjZjAzYzJlIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMCAxMCkgcm90YXRlKC00NSAyOSAyOSkiIGQ9Ik01LDU4Yy0yLjc2MTQyLDAgLTUsLTIuMjM4NTggLTUsLTV2LTQ4YzAsLTIuNzYxNDIgMi4yMzg1OCwtNSA1LC01aDMzdjEyLjU0NDA0Yy0yLjA2NTUzLDAuOTQ4MDEgLTMuNSwzLjAzNDQ2IC0zLjUsNS40NTU5NmMwLDAuNzM1MTQgMC4xMzIyMSwxLjQzOTQxIDAuMzc0MTUsMi4wOTAzMWwtMTUuMjgzODQsMTUuMjgzODRjLTAuNjUwOSwtMC4yNDE5NCAtMS4zNTUxNywtMC4zNzQxNSAtMi4wOTAzMSwtMC4zNzQxNWMtMy4zMTM3MSwwIC02LDIuNjg2MjkgLTYsNmMwLDMuMzEzNzEgMi42ODYyOSw2IDYsNmMzLjMxMzcxLDAgNiwtMi42ODYyOSA2LC02YzAsLTAuNzM1MTQgLTAuMTMyMjEsLTEuNDM5NDEgLTAuMzc0MTUsLTIuMDkwMzFsMTQuODc0MTUsLTE0Ljg3NDE1bDAsMTEuNTA4NTFjLTIuMDY1NTMsMC45NDgwMSAtMy41LDMuMDM0NDYgLTMuNSw1LjQ1NTk2YzAsMy4zMTM3MSAyLjY4NjI5LDYgNiw2YzMuMzEzNzEsMCA2LC0yLjY4NjI5IDYsLTZjMCwtMi40MjE0OSAtMS40MzQ0NywtNC41MDc5NSAtMy41LC01LjQ1NTk2bDAsLTEyLjA4ODA4YzIuMDY1NTMsLTAuOTQ4MDEgMy41LC0zLjAzNDQ2IDMuNSwtNS40NTU5NmMwLC0yLjQyMTQ5IC0xLjQzNDQ3LC00LjUwNzk1IC0zLjUsLTUuNDU1OTZsMCwtMTIuNTQ0MDRoMTBjMi43NjE0MiwwIDUsMi4yMzg1OCA1LDV2NDhjMCwyLjc2MTQyIC0yLjIzODU4LDUgLTUsNXoiLz4KPC9zdmc+
+---
+
+{/* Generated from skills/pf-cap/SKILL.md by @pf-skills/skills. Do not edit manually. */}
+
+按用户明确提到的动作执行，不补充用户没提到的动作：
+
+- 只提到提交（如“提交”“commit”“只提交”）：只提交，不推送。
+- 只提到推送（如“推送”“push”）：只推送已有提交。
+- 同时提到提交和推送，或两者都没提到：提交并推送。
+
+进行提交前必要核对，不扩展为完整代码审查。
+
+## 规范
+
+优先遵循用户当前要求和项目已有提交规范；未规定的内容，读取并参照 [提交规范](#ref-commit-conventions) 补充，不覆盖已有要求。
+
+## 执行流程
+
+先确认范围，再执行所需步骤：需要创建提交时执行第 2–4 步；需要推送时执行第 5 步。
+
+1. **确认范围与目标**：明确本次需要提交、推送或两者，结合当前任务检查工作区、暂存区和当前分支。需要推送时，确认远端目标、状态及本次将推送的全部提交，不能只看新建的提交。仅在范围或目标确有歧义且无法从现有信息判断时询问。
+2. **核对验证**：复用仍适用于将提交代码的验证结果，补足与本次改动相关的必要检查。检查未执行或未通过时说明原因及影响，按当前要求处理；存在影响提交正确性的未解决问题时，先处理该问题。
+3. **组织提交**：先判断本次改动包含几个独立的变更目的，再决定提交数量，不默认把全部改动放进一个提交。判断依据包括对话中提到的任务（多个功能、多个 bug）、改动所在的模块和差异内容。拆分和排序按 [拆分原则](#ref-commit-splitting) 执行。保留无关的工作区和暂存区内容，只纳入已确认的改动；同一文件里混有多个目的时，按实际差异分别暂存。只有改动归属无法判断时才询问。
+4. **撰写并提交**：根据实际将提交的差异、已确认的背景和验证结果撰写完整提交信息，让未参与任务的 Agent 和开发者能够理解提交记录。提交前核对暂存内容与描述一致，再执行提交；提交后读取生成的 commit，确认实际内容和完整描述。每条信息只解释对应提交；没有应提交的改动时如实说明，不创建空提交。
+5. **推送并确认**：将已确认的提交推送到目标远端分支，并核实该分支已包含这些提交。没有新提交时仍应检查已有提交是否需要推送；无需推送时如实说明。
+
+## 执行边界
+
+- 普通提交与推送不包含改写已有提交、强制推送、创建 PR、合并或部署；仅在用户已明确要求这些操作时执行。
+- 提交或推送失败后先核实实际状态，避免重复创建提交或误报完成。
+
+## 完成回复
+
+按实际执行的操作，简要报告提交 ID 与标题、推送目标、验证结果，以及需要说明的未提交内容或阻塞。若任务要求推送但只完成本地提交，分别说明。无需生成额外过程文档。
+
+## 参考文档
+
+<SkillReference id="ref-commit-conventions" sourcePath="references/commit-conventions.md" githubUrl="https://github.com/PerryFinn/pf-skills/blob/main/skills/pf-cap/references/commit-conventions.md" lang="zh-CN">
+
+### 提交规范
+
+<SkillReferenceBody id="ref-commit-conventions-body">
+
+以下为默认提交规范，用于补充用户当前要求和项目已有规范未规定的内容。采用 Conventional Commits 1.0.0 格式，内容应让未参与任务的 Agent 和开发者理解修改原因、行为变化及影响。
+
+#### 提交格式
+
+```text
+<type>[optional scope][!]: <description>
+
+[optional body]
+
+[optional footer(s)]
+```
+
+- 标题必须有提交类型（type）和简短说明（description），用冒号和一个空格分隔。可在类型后追加括号包围的修改范围（scope）和 `!`；范围用描述代码区域的名词，`!` 紧邻冒号之前。
+- 新增功能使用 `feat`，缺陷修复使用 `fix`；允许其他类型。
+- 正文（body）可选，格式自由，与标题间隔一个空行。尾部信息（footer）可选，作为独立段落前留一个空行。
+- 尾部信息使用 `标记: 内容` 或 `标记 #内容`。标记内的空格替换为 `-`，`BREAKING CHANGE` 除外；内容可跨行，直到下一条尾部信息开始。
+- 破坏性变更必须通过 `!` 或 `BREAKING CHANGE: 说明` 标记；仅使用 `!` 时，标题说明应描述破坏性变更。`BREAKING-CHANGE` 与 `BREAKING CHANGE` 同义，这两种尾部标记必须大写。
+
+#### 写作要求
+
+使用小写英文提交类型，标题说明和正文使用简体中文；技术名称和标识保留原文。以下为本 skill 的写作约定。
+
+用具体的模块、接口、动作和结果表达变化。避免“优化链路”“完善能力”等含糊描述、只有项目成员知道的简称，以及“按上次讨论调整”这类依赖聊天上下文的说法。必要时解释不常见的缩写；保留便于检索的准确名称。
+
+##### 类型与修改范围
+
+根据变更的主要目的选择类型。除 `feat`、`fix` 外，常用类型如下，也可采用其他合适类型。
+
+| 类型 | 用途 |
+|---|---|
+| `refactor` | 保持外部行为的代码重构 |
+| `perf` | 性能改进 |
+| `docs` | 文档变更 |
+| `test` | 测试变更 |
+| `build` | 构建系统或依赖变更 |
+| `ci` | 持续集成配置或流程变更 |
+| `style` | 不改变代码语义的格式调整 |
+| `chore` | 其他维护性变更 |
+| `revert` | 撤销已有提交 |
+
+修改范围在有助于定位模块或功能时使用，采用项目已有且读者能理解的名称；没有合适范围时省略。功能及其配套测试、文档放在同一提交时，类型按该提交的整体目的选择。
+
+##### 标题
+
+简洁、具体地说明主要行为变化或修复结果，让读者仅看提交列表也能区分这次改动。避免只写“更新代码”“优化逻辑”等无法定位变化的描述，不堆砌文件名或实现步骤。
+
+##### 正文
+
+当标题不足以说明原因、背景或重要影响时补充正文；标题已经表达完整的简单改动可省略。
+
+根据已确认的任务背景和对应变更，说明为什么修改、修改前后行为有何区别、哪些具体限制影响了实现，以及需要注意的兼容性或使用方式变化。只写实际相关的内容，采用自然段或简短要点，不要求固定栏目。
+
+避免重复标题、逐文件复述代码差异或记录排查流水账。不得编造修改原因、故障原因、关联问题或验证结果；已有验证结论须适用于当前提交。验证方法或限制只有在帮助未来理解改动时才写入正文，常规检查结果放在完成回复中。
+
+##### 尾部信息
+
+仅在存在实际关联或规范要求时添加。破坏性变更说明应交代不兼容之处，必要时补充迁移方式；问题关联和提交引用使用已确认的真实标识。未确认问题已经解决时，不使用会关闭问题的措辞。
+
+#### 写法示例
+
+以下为虚构示例，仅说明格式和信息取舍。
+
+简单文档改动可只写标题：
+
+```text
+docs: 修正安装示例中的命令拼写
+```
+
+缺陷修复用正文说明原行为和处理条件：
+
+```text
+fix(cache): 保存配置后清除对应缓存
+
+配置保存后，后续请求仍可能读取缓存中的旧值，导致新配置没有生效。
+
+在保存成功后清除对应缓存，使后续读取使用最新配置；
+保存失败时保留原缓存。
+```
+
+破坏性变更说明调用方需要如何调整：
+
+```text
+feat(api)!: 将列表接口改为返回分页对象
+
+调用方需要总条数和分页信息，原来的数组响应无法提供这些字段。
+
+BREAKING CHANGE: 响应由数组改为包含 items 和 total 的对象，调用方需改用 items 读取列表。
+```
+
+</SkillReferenceBody>
+
+</SkillReference>
+
+<SkillReference id="ref-commit-splitting" sourcePath="references/commit-splitting.md" githubUrl="https://github.com/PerryFinn/pf-skills/blob/main/skills/pf-cap/references/commit-splitting.md" lang="zh-CN">
+
+### 提交拆分原则
+
+<SkillReferenceBody id="ref-commit-splitting-body">
+
+#### 基本原则
+
+一个提交只包含一个独立的变更目的：能用一句话说清楚，能单独审阅，也能单独回滚。
+
+#### 识别多个目的
+
+出现以下任一信号，就考虑拆分：
+
+- 对话中处理过多个任务，如实现功能 A、修复 bug B、顺手调整配置 C。
+- 改动分布在互不相关的模块里，彼此没有调用或依赖。
+- 提交标题需要用“和”“并”“同时”连接多件事，或说明越写越长。
+- 改动同时属于多种类型，如 `feat` 和 `fix`、`refactor` 和行为变更。
+
+#### 应该分开的
+
+- 不同的功能、不同的 bug 修复。
+- 不改变行为的改动（重构、重命名、移动文件、格式化）和改变行为的改动。
+- 移动或重命名代码，和对这些代码的修改。
+- 底层能力或 API 的调整，和使用它的上层功能。
+- 与本次目的无关的依赖升级、配置调整或顺手清理。
+
+#### 应该放在一起的
+
+- 实现同一个目的的代码、测试、文档和类型定义。
+- 同一个改动涉及的多个文件，如一次重命名影响的所有调用处。
+- 生成文件和锁文件，跟引起它们变化的改动放在一起。
+
+#### 不要过度拆分
+
+- 不按文件类型或目录机械拆分，比如代码一个提交、测试一个提交。
+- 不拆出无法单独构建或明显半成品的提交。
+- 几处微小且同类的改动（如多处错别字），可以合并成一个提交。
+
+#### 排序与可用性
+
+- 被依赖的放在前面：先准备性重构或底层改动，再提交依赖它的功能。
+- 每个提交都应能构建并通过相关检查，不依赖后面的提交。条件允许时，在只保留暂存内容的状态下验证；无法逐个验证时，在完成回复中说明。
+- 后一个提交依赖前一个时，在提交说明中注明。
+
+#### 操作注意
+
+- 不使用交互式命令（如 `git add -p`、`git rebase -i`）。部分暂存时生成补丁，用 `git apply --cached` 暂存。
+- 每次提交前用 `git diff --cached` 核对暂存内容只属于当前目的。
+- 全部提交完成后，确认工作区剩下的只有预期保留的内容。
+
+</SkillReferenceBody>
+
+</SkillReference>

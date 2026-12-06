@@ -9,6 +9,7 @@
     ],
     "catalog": {
       "zod": "^4.6.7",
+      "yaml": "^2.8.0",
       "typescript": "^6.0.3",
       "varlock": "1.25.0",
       "lucide-react": "^1.72.0",
@@ -33,8 +34,13 @@
     "dev:web": "turbo run dev -F web --",
     "env:generate": "varlock codegen --path ./apps/web/",
     "fix": "ultracite fix",
-    "postinstall": "varlock codegen --path ./apps/web/",
-    "prepare": "husky"
+    "postinstall": "varlock codegen --path ./apps/web/ && bun run skills:generate",
+    "prepare": "husky",
+    "skills:check": "bun run --filter @pf-skills/skills check",
+    "skills:docs": "bun run --filter @pf-skills/skills generate-docs",
+    "skills:generate": "bun run --filter @pf-skills/skills generate",
+    "skills:sync-policy": "bun run --filter @pf-skills/skills sync-policy",
+    "skills:test": "bun test packages/skills"
   },
   "lint-staged": {
     "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,json,jsonc,css,html,graphql,gql}": [

@@ -1,0 +1,38 @@
+{
+  "name": "@pf-skills/skills",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./schema": "./src/schema.ts",
+    "./parser": "./src/parser.ts",
+    "./loader": "./src/loader.ts",
+    "./validator": "./src/validator.ts",
+    "./codex-policy": "./src/codex-policy.ts",
+    "./catalog-query": "./src/catalog-query.ts",
+    "./generate-catalog": "./src/generate-catalog.ts",
+    "./generate-fumadocs": "./src/generate-fumadocs.ts",
+    "./catalog": {
+      "types": "./dist/catalog.d.ts",
+      "default": "./dist/catalog.js"
+    },
+    "./catalog.json": "./dist/catalog.json"
+  },
+  "scripts": {
+    "build": "bun ./src/cli.ts generate && tsc -b",
+    "check": "bun ./src/cli.ts check",
+    "check-types": "bun ./src/cli.ts generate && tsc -b",
+    "generate": "bun ./src/cli.ts generate",
+    "generate-docs": "bun ./src/cli.ts generate-docs",
+    "sync-policy": "bun ./src/cli.ts sync-policy --write"
+  },
+  "dependencies": {
+    "yaml": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@pf-skills/config": "workspace:*",
+    "@types/node": "^26.6.6",
+    "typescript": "catalog:"
+  }
+}

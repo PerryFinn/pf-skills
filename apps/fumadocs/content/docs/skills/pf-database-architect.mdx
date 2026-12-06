@@ -1,0 +1,261 @@
+---
+title: pf-database-architect
+description: 设计数据模型与租户隔离方案，编写、审查并验证 PostgreSQL 在线迁移。
+lang: zh-CN
+sourceFile: skills/pf-database-architect/SKILL.md
+skill:
+  slug: pf-database-architect
+  displayName: pf-database-architect
+  namespace: pf
+  invocationMode: model-or-explicit
+  disableModelInvocation: false
+  installCommand: npx skills add PerryFinn/pf-skills --skill pf-database-architect
+  hasReferences: true
+  hasAssets: false
+  fileCount: 5
+  bodyLines: 29
+  bodyChars: 1320
+  headingsCount: 3
+  files:
+    - path: agents/openai.yaml
+      kind: openai-config
+      size: 168
+    - path: references/online-migrations.md
+      kind: reference
+      size: 5643
+    - path: references/schema-design.md
+      kind: reference
+      size: 3626
+    - path: references/tenant-isolation.md
+      kind: reference
+      size: 3817
+    - path: SKILL.md
+      kind: skill
+      size: 3606
+  references:
+    - slug: online-migrations
+      title: PostgreSQL 在线迁移
+      path: references/online-migrations.md
+    - slug: schema-design
+      title: 建模与数据库选型
+      path: references/schema-design.md
+    - slug: tenant-isolation
+      title: 多租户隔离
+      path: references/tenant-isolation.md
+---
+
+{/* Generated from skills/pf-database-architect/SKILL.md by @pf-skills/skills. Do not edit manually. */}
+
+先从项目的迁移文件、执行器配置和 ORM 模型确认现状。沿用现有命名、主键和迁移约定。已经发布的迁移保留原样，通过新迁移继续演进。
+
+只核实会改变本次设计的条件，例如谁拥有数据、哪些关系必须成立、表有多大、写入有多频繁、新旧应用是否同时运行，以及应用用什么角色和连接池访问数据库。项目已有答案就直接采用，关键条件仍不明确时再询问或说明假设。使用其他数据库时，按该引擎核对 DDL、锁和事务行为。
+
+## 按任务查阅
+
+- 设计新表、调整类型或索引、判断是否需要引入另一种存储时，先明确业务约束和实际查询。[建模与数据库选型](#ref-schema-design)
+- 组织、工作区等租户共享数据表时，同时检查行的访问权限和表之间的引用关系。[多租户隔离](#ref-tenant-isolation)
+- 对已有数据加约束、建索引、改类型或回填，以及对列或表改名、删除时，按发布顺序安排每个步骤和事务边界。[PostgreSQL 在线迁移](#ref-online-migrations)
+
+## 验证迁移
+
+交付前必须实际运行所写 SQL 并修复执行错误。在本次任务专用、与目标版本匹配的临时数据库中，用项目的迁移执行器按序运行。已有表先应用历史迁移并写入有代表性的旧数据，再运行新迁移。直接使用 `psql` 时，逐文件启用 `-v ON_ERROR_STOP=1`，并复现执行器实际采用的事务边界。
+
+检查旧数据能否正确读写、合法数据能否写入、违反约束的写入是否被数据库拒绝。多租户场景使用真实应用权限验证隔离。环境中有可用的 Squawk（`squawk-cli`）时，用固定版本检查迁移，修正或解释每项发现。
+
+连接凭据从环境读取，禁止打印或提交凭据。不要对生产或共享数据库执行操作，也不要停止、重启或重新配置非本次启动的数据库服务。验证和清理仅操作本次创建的实例，按临时数据目录或容器标识停止服务，禁止用 `pkill` 或 `killall` 批量结束数据库进程。环境无法运行目标数据库时，明确说明原因，并在交付中列出尚待实测的 SQL 或行为。
+
+## 审查与交付
+
+审查时对照实际 DDL，依次检查租户或用户间的数据泄露、历史数据丢失、约束缺失、类型错误、迁移锁等待和索引问题。每个发现指出具体表和列、触发场景、后果及可执行的修复 SQL。不要把风格偏好当作问题，也不要报告未对照实际 DDL 核实的发现。
+
+交付实现时，在回复中说明改动、关键取舍、实际验证结果和仍依赖的假设。涉及滚动发布时，标出每步对应的应用版本、数据库迁移与回退时机。按项目已有的工具和分工衔接以下职责：
+
+- PostgreSQL 调优：查询优化、`EXPLAIN ANALYZE`、配置与复制。
+- Neon：分支、自动扩缩容和 serverless 驱动。
+- Supabase：Data API 授权、`auth.uid()` 策略、认证触发器和 Storage 策略。
+- 应用开发：新表结构对应的 ORM 模型与应用代码。
+- 安全审查：个人身份信息（PII）分类、加密和合规控制。
+
+## 参考文档
+
+<SkillReference id="ref-online-migrations" sourcePath="references/online-migrations.md" githubUrl="https://github.com/PerryFinn/pf-skills/blob/main/skills/pf-database-architect/references/online-migrations.md" lang="zh-CN">
+
+### PostgreSQL 在线迁移
+
+<SkillReferenceBody id="ref-online-migrations-body">
+
+#### 先确定锁持有多久
+
+多数 `ALTER TABLE` 需要 `ACCESS EXCLUSIVE` 锁。即使改动本身很快，只要它在长查询后面等锁，后续访问也可能跟着排队。先核对表规模、写入频率、执行器的事务包装和滚动发布方式。规模未知时，按繁忙表设计。
+
+每个需要锁的迁移文件都在执行 DDL 前设置 `lock_timeout = '5s'`，包括 `NOT VALID` 和 `USING INDEX` 等短时操作。非并发语句还应按实际工作量设置 `statement_timeout`。事务内使用 `SET LOCAL`；事务外使用 `SET`，结束后 `RESET`，失败时也要在复用连接前恢复设置，或关闭本次专用连接。短时 DDL 和耗时扫描分开提交，让前一步拿到的强锁及时释放。每个阶段都应能安全重试或从已知状态继续。
+
+#### 加列与改类型
+
+- PostgreSQL 11+ 给普通表增加可空列，或增加默认值为常量或 `now()` 的列，通常可以跳过表重写。默认值用于旧行时，`now()` 表示迁移时刻。使用 `gen_random_uuid()` 等易变默认值、标识列或存储生成列时，要预估全表重写成本。
+- 将 `integer` 改成 `bigint` 通常会重写表。大表优先用新列分批迁移。扩大 `varchar(n)` 长度、改成 `text`，或保持 `numeric` 的小数位数不变而提高精度等操作，可能省去表重写，仍需核对目标版本、依赖索引和加锁时间。
+
+#### 给存量数据补约束
+
+对普通表新增 `CHECK` 或外键时，可先用 `NOT VALID` 建立约束并提交。此时新的插入和更新已经要满足约束。随后在独立事务执行 `VALIDATE CONSTRAINT` 扫描历史行，通常允许普通读写继续。分区表要先核对目标版本支持的约束操作。[PostgreSQL ALTER TABLE](https://www.postgresql.org/docs/16/sql-altertable.html)
+
+例如，要把已有的 `invoices.account_id` 设为必填，先让所有写入端提供有效值并分批补齐历史空值，再按以下三个事务执行。若执行器按文件包裹事务，将每段放在单独的迁移文件中，由执行器负责 `BEGIN` 和 `COMMIT`。下列短时 DDL 的 `30s` 和历史数据校验的 `10min` 都是示例时限，应按实际工作量调整。
+
+```sql
+BEGIN;
+SET LOCAL lock_timeout = '5s';
+SET LOCAL statement_timeout = '30s';
+ALTER TABLE invoices ADD CONSTRAINT invoices_account_nn
+    CHECK (account_id IS NOT NULL) NOT VALID;
+COMMIT;
+
+BEGIN;
+SET LOCAL lock_timeout = '5s';
+SET LOCAL statement_timeout = '10min';
+ALTER TABLE invoices VALIDATE CONSTRAINT invoices_account_nn;
+COMMIT;
+
+BEGIN;
+SET LOCAL lock_timeout = '5s';
+SET LOCAL statement_timeout = '30s';
+ALTER TABLE invoices ALTER COLUMN account_id SET NOT NULL;
+ALTER TABLE invoices DROP CONSTRAINT invoices_account_nn;
+COMMIT;
+```
+
+PostgreSQL 12+ 可利用已经验证的检查约束跳过 `SET NOT NULL` 的全表扫描，因此在必填属性设置成功后，再用另一条语句移除临时约束。
+
+#### 并发建索引与唯一约束
+
+繁忙的普通表使用 `CREATE INDEX CONCURRENTLY`。它要求在事务块外执行，所以需为该迁移关闭执行器的自动事务。失败后检查 `pg_index.indisvalid`，确认索引是本次留下的无效对象，再在事务外执行 `DROP INDEX CONCURRENTLY` 并重试。唯一索引还要先处理造成失败的重复值。[PostgreSQL 并发建索引](https://www.postgresql.org/docs/16/sql-createindex.html#SQL-CREATEINDEX-CONCURRENTLY)
+
+例如，给存量发票表增加“同账户内发票号唯一”的约束，可先在同一专用连接上、事务外单独执行下列语句。若建索引失败，复用连接前仍需恢复设置，或关闭这条专用连接。
+
+```sql
+SET lock_timeout = '5s';
+CREATE UNIQUE INDEX CONCURRENTLY invoices_account_number_uq
+    ON invoices (account_id, invoice_no);
+RESET lock_timeout;
+```
+
+索引有效后，在设置了锁等待和语句执行时限的短事务中挂接约束。执行器按文件包裹事务时，由执行器负责 `BEGIN` 和 `COMMIT`。此方式适用于使用普通列、默认排序且覆盖全表的唯一 B-tree 索引。表达式索引和部分唯一索引可直接保留为索引。
+
+```sql
+BEGIN;
+SET LOCAL lock_timeout = '5s';
+SET LOCAL statement_timeout = '30s';
+ALTER TABLE invoices ADD CONSTRAINT invoices_account_number_uq
+    UNIQUE USING INDEX invoices_account_number_uq;
+COMMIT;
+```
+
+#### 滚动发布中的改名、换类型与删除
+
+列或整张表的改名、删除，以及列类型变更，都不能在旧应用、后台任务或定时作业仍依赖旧结构时一步完成。使用 expand/contract（先扩展、后收缩），按应用与数据库的兼容顺序拆分发布。以把 `orders.total` 改名为 `amount` 为例：
+
+1. **先扩展**。新增 `amount`，保留旧列。确保新旧版本运行期间写入都能同步到新列。若仍有只写旧列的程序，可用触发器同步，或等所有写入端完成双写发布再开始回填。
+2. **分批回填**。在结构迁移之外按主键范围更新，控制每批事务大小并记录进度。回填只处理待迁移行，重试时保留应用已经写入的新值。
+3. **切换读取**。核对新旧数据一致后发布读取新列的版本。保留约定的双写窗口，让应用还能退回旧版本。
+4. **最后收缩**。确认旧版本、后台任务和定时作业均已停止依赖旧列，再停写旧列，在后续发布中删除它。删除列或表会丢失其中的数据，不能仅靠重新建列或建表恢复。删除前写明数据恢复方式。执行器支持 `down` 时提供适用的回退步骤，明确哪些数据需要从备份恢复。
+
+</SkillReferenceBody>
+
+</SkillReference>
+
+<SkillReference id="ref-schema-design" sourcePath="references/schema-design.md" githubUrl="https://github.com/PerryFinn/pf-skills/blob/main/skills/pf-database-architect/references/schema-design.md" lang="zh-CN">
+
+### 建模与数据库选型
+
+<SkillReferenceBody id="ref-schema-design-body">
+
+#### 把业务规则落到表结构
+
+- **主键**。每张表都有主键。新项目的内部标识默认使用 `bigint GENERATED ALWAYS AS IDENTITY`。对外公开、由客户端生成或要跨系统合并的标识使用 `uuid`。需要按时间排序的 UUID 时，PostgreSQL 18 起内置 `uuidv7()`，16 和 17 可由应用或已启用的扩展生成。随机 UUID 可用 `gen_random_uuid()`。纯关联表用两端外键组成复合主键。
+- **时间与金额**。实际发生的时间点用 `timestamptz`，不用不带时区的 `timestamp`。创建时间定义为 `created_at timestamptz NOT NULL DEFAULT now()`；只有 ORM 或触发器会维护时，才添加 `updated_at`。金额用指定精度和小数位的 `numeric(p,s)`，或用整数保存最小货币单位，禁止使用 `real`、`double precision` 或 `money`。
+- **可空性与类型**。列默认使用 `NOT NULL`，布尔字段用 `boolean NOT NULL`。只有“未知”确实是业务中的一种状态时才允许 `NULL`。文本有业务长度上限时，用 `text` 加 `CHECK (char_length(x) <= n)`。需要关联、筛选或约束的稳定字段建成列，只有确实没有固定结构的附加属性才用 `jsonb`。
+- **取值与唯一性**。用 `CHECK` 限定数量、金额或状态，例如 `CHECK (quantity > 0)`。状态集合会变化时，优先使用文本加检查约束或字典表；PostgreSQL 不能直接从已有 `ENUM` 类型中删除枚举值。用唯一约束或唯一索引保护自然键，即使两个请求同时到达也能强制执行。邮箱和用户名采用不区分大小写的唯一性，可用 `lower(email)` 等表达式唯一索引，或 `citext` 配合唯一约束。租户业务数据的唯一性限定在租户内；用户登录邮箱等全局标识使用全局唯一约束。
+
+例如，联系人邮箱要在同一租户内忽略大小写去重，可在新表上建立表达式唯一索引。独立租户仍可各自保存同一邮箱。
+
+```sql
+CREATE UNIQUE INDEX contacts_tenant_email_uq
+    ON contacts (tenant_id, lower(email));
+```
+
+#### 关系与访问路径
+
+为引用关系建立外键，并逐个决定删除父记录的后果。订单、发票、审计记录等需要保留历史的关系使用 `RESTRICT` 或 `NO ACTION`。子记录只能随父记录存在时才使用 `CASCADE`。
+
+PostgreSQL 不会自动给外键的引用端建索引。检查已有主键或索引是否以外键列开头，再补缺少的索引。为实际用到的过滤、连接和排序设计索引，经常访问的少数行可用部分索引。不要为假想查询添加索引，每个额外索引都有写入和存储成本。
+
+先用规范化结构表达关系。实际测量发现读性能问题后，再考虑冗余字段，并明确哪份数据是事实来源、由谁同步副本。
+
+#### 何时需要另一种数据库
+
+新项目先评估 PostgreSQL 的关系约束、JSONB、全文检索、分区以及 `pgvector` 扩展。只有实际测量证明 PostgreSQL 无法满足需求时，才引入另一种存储。建议增加存储前，写出当前方案达不到的具体指标，例如跨区域写入吞吐、缓存延迟或分析扫描量，并说明新增的备份、故障恢复、一致性和维护成本。
+
+禁止在没有事务性 outbox 或变更数据捕获（CDC）保障的情况下，由应用代码直接双写两个存储；一次部分失败就可能造成数据不一致。同一笔业务变更涉及两个存储时，在主库事务里写入待发送事件，或通过 CDC 传播已提交的修改。这样主库提交后，下游同步失败仍有可重放的记录。
+
+</SkillReferenceBody>
+
+</SkillReference>
+
+<SkillReference id="ref-tenant-isolation" sourcePath="references/tenant-isolation.md" githubUrl="https://github.com/PerryFinn/pf-skills/blob/main/skills/pf-database-architect/references/tenant-isolation.md" lang="zh-CN">
+
+### 多租户隔离
+
+<SkillReferenceBody id="ref-tenant-isolation-body">
+
+通常从共享表加行级安全（RLS）开始。法规要求数据驻留、需要独立的隔离边界或租户必须定制结构时，再评估每租户一个 schema 或数据库，并计入连接数、逐租户迁移和备份恢复的成本。
+
+#### 让引用也属于同一租户
+
+每张租户业务表直接保存非空的 `tenant_id` 并关联租户表。父表提供 `(tenant_id, id)` 唯一键，子表同时引用租户和父记录。这样，工单即使拿到了另一租户的项目编号，数据库也会拒绝这段关系。以下示例假设 `projects` 和 `tickets` 是新建的空表。
+
+```sql
+ALTER TABLE projects
+    ADD CONSTRAINT projects_tenant_id_uq UNIQUE (tenant_id, id);
+
+ALTER TABLE tickets
+    ADD CONSTRAINT tickets_project_fk
+    FOREIGN KEY (tenant_id, project_id)
+    REFERENCES projects (tenant_id, id) ON DELETE RESTRICT;
+
+CREATE INDEX tickets_tenant_project_idx ON tickets (tenant_id, project_id);
+```
+
+如果业务要求删除项目后保留工单，让 `project_id` 可空。在 PostgreSQL 15+ 可用 `ON DELETE SET NULL (project_id)` 只清除项目引用，保留租户归属。租户内的唯一键和常用查询索引通常以 `tenant_id` 开头，全局登录标识按全局规则约束。
+
+#### 按应用的真实身份配置 RLS
+
+对每张租户业务表启用 RLS 并使用 `FORCE ROW LEVEL SECURITY`，让表所有者也受策略约束。运行应用的角色使用 `NOSUPERUSER NOBYPASSRLS`，只授予所需的表和列权限。以下以工单表和已有角色 `app_runtime` 为例。
+
+```sql
+ALTER TABLE tickets ENABLE ROW LEVEL SECURITY;
+ALTER TABLE tickets FORCE ROW LEVEL SECURITY;
+
+CREATE POLICY tickets_by_tenant ON tickets
+    FOR ALL TO app_runtime
+    USING (
+        tenant_id = (
+            SELECT NULLIF(current_setting('app.current_tenant_id', true), '')::bigint
+        )
+    );
+```
+
+这里的租户键是 `bigint`，实际项目按列类型转换。`current_setting` 的第二个参数处理从未设置的值，`NULLIF` 处理连接复用后可能出现的空串。两种情况都看不到租户数据。这条 `FOR ALL` 策略省略 `WITH CHECK` 时，写入的新行也要满足相同条件。读写规则有差异时显式写出 `WITH CHECK`。[PostgreSQL 行级安全](https://www.postgresql.org/docs/16/ddl-rowsecurity.html)
+
+先在服务端核实当前用户的租户成员身份，再从该身份取得租户号。应用开启事务，通过驱动绑定参数执行 `SELECT set_config('app.current_tenant_id', $1::text, true)`，随后在同一事务、同一连接上执行业务读写。最后一个参数使设置在事务结束时失效，适用于事务级连接池。若终端用户可直接提交 SQL，策略应使用数据库或平台能验证的身份。
+
+应用通过视图访问租户表时，核对视图使用谁的权限。在 PostgreSQL 15+，需要沿用调用者的底表权限和 RLS 时，为视图设置 `WITH (security_invoker = true)`，并授予调用者必要的底表权限。[PostgreSQL 视图权限](https://www.postgresql.org/docs/16/sql-createview.html)
+
+#### 在临时数据库里证明隔离生效
+
+1. 准备两个租户，各自有可辨认的项目和工单。切换到与应用权限一致的角色。若应用实际以表所有者身份连接，也要覆盖这个身份。
+2. 分别设置两个租户，在每张租户表和应用视图上读取数据，核对返回的具体主键。合法的同租户写入应成功。
+3. 在租户 A 的上下文里写入标记为 B 的工单，确认由 RLS 拒绝。再保留工单的租户 A，用它引用 B 的项目，确认由复合外键拒绝。把预期失败的操作放在独立事务或保存点里，以便分别检查拒绝原因。
+4. 用刚提交的同一连接再开启事务，省略租户设置，每张租户表都应返回零行。
+
+</SkillReferenceBody>
+
+</SkillReference>

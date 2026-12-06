@@ -1,54 +1,97 @@
-import { type SerializedPageTree, useFumadocsLoader } from "fumadocs-core/source/client";
+import {
+	type SerializedPageTree,
+	useFumadocsLoader,
+} from "fumadocs-core/source/client";
 import type { TOCItemType } from "fumadocs-core/toc";
 import { DocsLayout } from "fumadocs-ui/layouts/docs";
 import {
-  DocsDescription,
-  DocsPage,
-  DocsTitle,
-  MarkdownCopyButton,
-  ViewOptionsPopover,
+	DocsDescription,
+	DocsPage,
+	DocsTitle,
+	MarkdownCopyButton,
+	ViewOptionsPopover,
 } from "fumadocs-ui/layouts/docs/page";
 
 import { Provider, type ProviderProps } from "@/components/provider";
+import { SkillShowcase } from "@/components/skill-showcase";
 import { baseOptions } from "@/lib/layout.shared";
+import type { SkillPageMeta } from "@/lib/skill-types";
 
 export interface DocsProps extends ProviderProps {
-  tree: SerializedPageTree;
-  title: string;
-  description?: string;
-  toc: TOCItemType[];
-  markdownUrl: string;
-  githubUrl: string;
+	description?: string;
+	githubUrl: string;
+	lang?: string;
+	markdownUrl: string;
+	skill?: SkillPageMeta;
+	title: string;
+	toc: TOCItemType[];
+	tree: SerializedPageTree;
 }
 
 /**
  * The React island of docs pages, the content is passed as children.
  */
 export function Docs({
-  tree,
-  title,
-  description,
-  toc,
-  markdownUrl,
-  githubUrl,
-  children,
-  ...props
+	tree,
+	title,
+	description,
+	lang,
+	skill,
+	toc,
+	markdownUrl,
+	githubUrl,
+	children,
+	...props
 }: DocsProps) {
-  const data = useFumadocsLoader({ tree });
+	const data = useFumadocsLoader({ tree });
+	const pageToc = skill ? toc.filter((item) => item.depth <= 3) : toc;
+	const isCompactSkill = Boolean(
+		skill &&
+			skill.bodyChars > 0 &&
+			skill.bodyChars < 500 &&
+			!skill.hasReferences &&
+			skill.headingsCount === 0
+	);
 
-  return (
-    <Provider {...props}>
-      <DocsLayout {...baseOptions()} tree={data.tree}>
-        <DocsPage toc={toc}>
-          <DocsTitle>{title}</DocsTitle>
-          <DocsDescription>{description}</DocsDescription>
-          <div className="flex flex-row gap-2 items-center border-b -mt-4 pb-6">
-            <MarkdownCopyButton markdownUrl={markdownUrl} />
-            <ViewOptionsPopover markdownUrl={markdownUrl} githubUrl={githubUrl} />
-          </div>
-          {children}
-        </DocsPage>
-      </DocsLayout>
-    </Provider>
-  );
+	return (
+		<Provider {...props}>
+			<DocsLayout {...baseOptions()} tree={data.tree}>
+				<DocsPage toc={pageToc}>
+					{skill ? (
+						<>
+							<SkillShowcase
+								description={description}
+								githubUrl={githubUrl}
+								lang={lang}
+								markdownUrl={markdownUrl}
+								skill={skill}
+							/>
+							<div
+								className={
+									isCompactSkill
+										? "skill-compact-prompt-frame rounded-xl border border-fd-border bg-fd-card/35 px-5 py-4 shadow-2xs sm:px-6 sm:py-5"
+										: "skill-doc-content"
+								}
+							>
+								{children}
+							</div>
+						</>
+					) : (
+						<>
+							<DocsTitle>{title}</DocsTitle>
+							<DocsDescription>{description}</DocsDescription>
+							<div className="-mt-4 flex flex-row items-center gap-2 border-b pb-6">
+								<MarkdownCopyButton markdownUrl={markdownUrl} />
+								<ViewOptionsPopover
+									githubUrl={githubUrl}
+									markdownUrl={markdownUrl}
+								/>
+							</div>
+							{children}
+						</>
+					)}
+				</DocsPage>
+			</DocsLayout>
+		</Provider>
+	);
 }
