@@ -56,6 +56,7 @@
     "bunx",
     "codegen",
     "Fumadocs",
-    "ultracite"
+    "ultracite",
+    "unslop"
   ]
 }
