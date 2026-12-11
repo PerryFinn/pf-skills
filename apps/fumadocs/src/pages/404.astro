@@ -1,8 +1,12 @@
 ---
 import { NotFound } from "@/components/home";
 import Layout from "@/layouts/Layout.astro";
+import { appName } from "@/lib/shared";
 ---
 
-<Layout title="Not Found">
+<Layout
+	description="你访问的页面不存在，可前往技能目录或首页重新导航。"
+	title={`页面未找到 — ${appName}`}
+>
 	<NotFound params={Astro.params} pathname={Astro.url.pathname} client:load />
 </Layout>

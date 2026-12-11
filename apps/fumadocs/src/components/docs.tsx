@@ -13,9 +13,10 @@ import {
 } from "fumadocs-ui/layouts/docs/page";
 
 import { Provider, type ProviderProps } from "@/components/provider";
+import { SkillDirectory } from "@/components/skill-directory";
 import { SkillShowcase } from "@/components/skill-showcase";
 import { baseOptions } from "@/lib/layout.shared";
-import type { SkillPageMeta } from "@/lib/skill-types";
+import type { SkillDirectoryItem, SkillPageMeta } from "@/lib/skill-types";
 
 export interface DocsProps extends ProviderProps {
 	description?: string;
@@ -23,6 +24,7 @@ export interface DocsProps extends ProviderProps {
 	lang?: string;
 	markdownUrl: string;
 	skill?: SkillPageMeta;
+	skillDirectory?: SkillDirectoryItem[];
 	title: string;
 	toc: TOCItemType[];
 	tree: SerializedPageTree;
@@ -37,6 +39,7 @@ export function Docs({
 	description,
 	lang,
 	skill,
+	skillDirectory,
 	toc,
 	markdownUrl,
 	githubUrl,
@@ -44,7 +47,15 @@ export function Docs({
 	...props
 }: DocsProps) {
 	const data = useFumadocsLoader({ tree });
-	const pageToc = skill ? toc.filter((item) => item.depth <= 3) : toc;
+	const isSkillDirectory = Boolean(
+		!skill && skillDirectory && skillDirectory.length > 0
+	);
+	let pageToc = toc;
+	if (skill) {
+		pageToc = toc.filter((item) => item.depth <= 3);
+	} else if (isSkillDirectory) {
+		pageToc = [];
+	}
 	const isCompactSkill = Boolean(
 		skill &&
 			skill.bodyChars > 0 &&
@@ -87,7 +98,11 @@ export function Docs({
 									markdownUrl={markdownUrl}
 								/>
 							</div>
-							{children}
+							{isSkillDirectory && skillDirectory ? (
+								<SkillDirectory items={skillDirectory} />
+							) : (
+								children
+							)}
 						</>
 					)}
 				</DocsPage>

@@ -17,6 +17,20 @@ export interface SkillReferenceMeta {
 	title: string;
 }
 
+export interface SkillDirectoryItem {
+	argumentHint?: string;
+	brandColor?: string;
+	displayName: string;
+	fileCount: number;
+	hasReferences: boolean;
+	installCommand: string;
+	invocationMode: "explicit-only" | "model-or-explicit";
+	referenceCount: number;
+	shortDescription: string;
+	slug: string;
+	url: string;
+}
+
 export interface SkillPageMeta {
 	argumentHint?: string;
 	bodyChars: number;

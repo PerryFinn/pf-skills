@@ -2,8 +2,8 @@
 import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
 import { Docs } from "@/components/docs";
 import Layout from "@/layouts/Layout.astro";
-import { getPageImageUrl, gitConfig } from "@/lib/shared";
-import { source } from "@/lib/source";
+import { getPageImageUrl, gitConfig, skillsRoute } from "@/lib/shared";
+import { getSkillDirectoryItems, source } from "@/lib/source";
 
 export const prerender = true;
 
@@ -20,6 +20,11 @@ const { body: Content, toc } = await page.data.load();
 const pageTree = await source.serializePageTree(source.getPageTree());
 const sourceFile =
 	page.data.sourceFile ?? `apps/fumadocs/content/docs/${page.path}`;
+const skillDirectory =
+	!page.data.skill && page.url === skillsRoute
+		? getSkillDirectoryItems()
+		: undefined;
+const isSkillDirectory = Boolean(skillDirectory && skillDirectory.length > 0);
 ---
 
 <Layout
@@ -36,12 +41,13 @@ const sourceFile =
 		params={Astro.params}
 		pathname={Astro.url.pathname}
 		skill={page.data.skill}
+		skillDirectory={skillDirectory}
 		title={page.data.title}
 		toc={toc}
 		transition:persist="docs"
 		tree={pageTree}
 		client:load
 	>
-		<Content />
+		{!isSkillDirectory && <Content />}
 	</Docs>
 </Layout>

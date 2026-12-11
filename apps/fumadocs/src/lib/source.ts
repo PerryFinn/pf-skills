@@ -3,6 +3,7 @@ import { toFumadocsSource } from "@fumadocs/astro/source";
 import { llms, loader } from "fumadocs-core/source";
 
 import { docsRoute } from "./shared";
+import type { SkillDirectoryItem } from "./skill-types";
 
 export const source = loader({
 	source: toFumadocsSource(
@@ -11,6 +12,33 @@ export const source = loader({
 	),
 	baseUrl: docsRoute,
 });
+
+export function getSkillDirectoryItems(): SkillDirectoryItem[] {
+	return source
+		.getPages()
+		.flatMap((page): SkillDirectoryItem[] => {
+			const { description, skill } = page.data;
+			if (!skill) {
+				return [];
+			}
+			return [
+				{
+					argumentHint: skill.argumentHint,
+					brandColor: skill.brandColor,
+					displayName: skill.displayName,
+					fileCount: skill.fileCount,
+					hasReferences: skill.hasReferences,
+					installCommand: skill.installCommand,
+					invocationMode: skill.invocationMode,
+					referenceCount: skill.references.length,
+					shortDescription: description ?? "",
+					slug: skill.slug,
+					url: page.url,
+				},
+			];
+		})
+		.sort((left, right) => left.slug.localeCompare(right.slug));
+}
 
 export const docsLlms = llms(source, {
 	renderPage: async (page) => {
