@@ -218,6 +218,16 @@ html > body[data-scroll-locked] {
 	scroll-margin-top: 5.5rem;
 }
 
+.skill-ref-card:target {
+	border-color: color-mix(
+		in oklab,
+		var(--color-fd-primary) 45%,
+		var(--color-fd-border)
+	);
+	box-shadow: 0 0 0 2px
+		color-mix(in oklab, var(--color-fd-primary) 16%, transparent);
+}
+
 .skill-ref-content > h3 {
 	padding: 1rem 1rem 0.25rem;
 	margin-block: 0;
@@ -245,6 +255,12 @@ html > body[data-scroll-locked] {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+	.skill-ref-card {
+		transition:
+			border-color 0.15s ease-out,
+			box-shadow 0.15s ease-out;
+	}
+
 	.skill-files-summary::before,
 	.skill-ref-chevron {
 		transition: rotate 0.2s ease-out;
@@ -263,6 +279,18 @@ html > body[data-scroll-locked] {
 		transform: none;
 		transition: opacity 0.15s ease-out;
 	}
+
+	.skill-copy-btn[data-copied] + .skill-copy-tip,
+	.skill-copy-btn[data-failed] + .skill-copy-tip {
+		transform: none;
+	}
+
+	.skill-files-summary::before,
+	.skill-ref-chevron,
+	.skill-files-details::details-content,
+	.skill-ref-card {
+		transition: none;
+	}
 }
 
 @media (forced-colors: active) {
@@ -272,5 +300,10 @@ html > body[data-scroll-locked] {
 	.skill-copy-tip,
 	.skill-compact-prompt-frame {
 		border: 1px solid CanvasText;
+	}
+
+	.skill-ref-card:target {
+		outline: 2px solid Highlight;
+		outline-offset: 2px;
 	}
 }

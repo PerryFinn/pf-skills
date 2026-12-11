@@ -22,6 +22,7 @@ import {
 	SparklesIcon,
 	TerminalIcon,
 } from "@/components/skill-icons";
+import { writeClipboardText } from "@/lib/clipboard";
 import { gitConfig } from "@/lib/shared";
 import {
 	formatByteSize,
@@ -104,12 +105,7 @@ async function copyTargetText(
 	if (!rawText) {
 		return;
 	}
-	try {
-		await navigator.clipboard.writeText(rawText);
-		reportCopyStatus(button, true);
-	} catch {
-		reportCopyStatus(button, false);
-	}
+	reportCopyStatus(button, await writeClipboardText(rawText));
 }
 
 function toggleReferencePanel(button: HTMLElement, target: HTMLElement): void {
@@ -123,16 +119,26 @@ function toggleReferencePanel(button: HTMLElement, target: HTMLElement): void {
 	}
 }
 
-function expandAncestorReferenceForHash(hash: string): void {
+function expandReferenceForHash(hash: string): void {
 	if (!hash || hash === "#") {
 		return;
 	}
-	const id = decodeURIComponent(hash.slice(1));
+	let id: string;
+	try {
+		id = decodeURIComponent(hash.slice(1));
+	} catch {
+		return;
+	}
+	if (!id) {
+		return;
+	}
 	const el = document.getElementById(id);
 	if (!el) {
 		return;
 	}
-	const hiddenBody = el.closest<HTMLElement>(".skill-ref-body[hidden]");
+	const hiddenBody =
+		el.closest<HTMLElement>(".skill-ref-body[hidden]") ??
+		el.querySelector<HTMLElement>(".skill-ref-body[hidden]");
 	if (!hiddenBody?.id) {
 		return;
 	}
@@ -141,6 +147,23 @@ function expandAncestorReferenceForHash(hash: string): void {
 		`[commandfor="${CSS.escape(hiddenBody.id)}"]`
 	);
 	trigger?.setAttribute("aria-expanded", "true");
+}
+
+function expandUnsupportedUntilFound(): void {
+	if ("onbeforematch" in HTMLElement.prototype) {
+		return;
+	}
+	for (const hiddenEl of document.querySelectorAll<HTMLElement>(
+		'[hidden="until-found"]'
+	)) {
+		hiddenEl.removeAttribute("hidden");
+		if (hiddenEl.id) {
+			const trigger = document.querySelector<HTMLElement>(
+				`[commandfor="${CSS.escape(hiddenEl.id)}"]`
+			);
+			trigger?.setAttribute("aria-expanded", "true");
+		}
+	}
 }
 
 function useSkillPageInteractions(): void {
@@ -183,6 +206,39 @@ function useSkillPageInteractions(): void {
 			}
 		};
 
+		const handleHashLinkClick = (event: MouseEvent) => {
+			if (
+				event.defaultPrevented ||
+				event.button !== 0 ||
+				event.metaKey ||
+				event.ctrlKey ||
+				event.altKey ||
+				event.shiftKey ||
+				!(event.target instanceof Element)
+			) {
+				return;
+			}
+			const anchor = event.target.closest<HTMLAnchorElement>("a[href]");
+			if (!anchor) {
+				return;
+			}
+			const href = anchor.getAttribute("href");
+			if (!href) {
+				return;
+			}
+			if (href.startsWith("#")) {
+				expandReferenceForHash(href);
+				return;
+			}
+			if (
+				anchor.origin === window.location.origin &&
+				anchor.pathname === window.location.pathname &&
+				anchor.hash.length > 1
+			) {
+				expandReferenceForHash(anchor.hash);
+			}
+		};
+
 		const handleBeforeMatch = (event: Event) => {
 			const { target } = event;
 			if (!(target instanceof HTMLElement && target.id)) {
@@ -195,7 +251,12 @@ function useSkillPageInteractions(): void {
 		};
 
 		const handleHashChange = () => {
-			expandAncestorReferenceForHash(window.location.hash);
+			expandReferenceForHash(window.location.hash);
+		};
+
+		const handlePageLoad = () => {
+			expandUnsupportedUntilFound();
+			expandReferenceForHash(window.location.hash);
 		};
 
 		const supportsInvokerCommands = "CommandEvent" in window;
@@ -205,24 +266,15 @@ function useSkillPageInteractions(): void {
 			document.addEventListener("click", handleFallbackClick);
 		}
 
+		// Use capture phase so same-page hash links expand before Astro ClientRouter
+		// calls preventDefault() and performs its own hash scroll/navigation.
+		document.addEventListener("click", handleHashLinkClick, true);
 		document.addEventListener("beforematch", handleBeforeMatch);
+		document.addEventListener("astro:page-load", handlePageLoad);
 		window.addEventListener("hashchange", handleHashChange);
 
-		if (!("onbeforematch" in HTMLElement.prototype)) {
-			for (const hiddenEl of document.querySelectorAll<HTMLElement>(
-				'[hidden="until-found"]'
-			)) {
-				hiddenEl.removeAttribute("hidden");
-				if (hiddenEl.id) {
-					const trigger = document.querySelector<HTMLElement>(
-						`[commandfor="${CSS.escape(hiddenEl.id)}"]`
-					);
-					trigger?.setAttribute("aria-expanded", "true");
-				}
-			}
-		}
-
-		expandAncestorReferenceForHash(window.location.hash);
+		expandUnsupportedUntilFound();
+		expandReferenceForHash(window.location.hash);
 
 		return () => {
 			if (supportsInvokerCommands) {
@@ -230,7 +282,9 @@ function useSkillPageInteractions(): void {
 			} else {
 				document.removeEventListener("click", handleFallbackClick);
 			}
+			document.removeEventListener("click", handleHashLinkClick, true);
 			document.removeEventListener("beforematch", handleBeforeMatch);
+			document.removeEventListener("astro:page-load", handlePageLoad);
 			window.removeEventListener("hashchange", handleHashChange);
 		};
 	}, []);
