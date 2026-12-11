@@ -8,12 +8,14 @@ import {
 	Scripts,
 } from "@tanstack/react-router";
 import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
+import { ThemeProvider } from "next-themes";
 
 import type { orpc } from "@/utils/orpc";
 
 import Header from "../components/header";
 
 import appCss from "../index.css?url";
+
 export interface RouterAppContext {
 	orpc: typeof orpc;
 	queryClient: QueryClient;
@@ -30,7 +32,15 @@ export const Route = createRootRouteWithContext<RouterAppContext>()({
 				content: "width=device-width, initial-scale=1",
 			},
 			{
-				title: "My App",
+				name: "color-scheme",
+				content: "light dark",
+			},
+			{
+				title: "pf-skills",
+			},
+			{
+				name: "description",
+				content: "pf-skills Web 工作区占位页。",
 			},
 		],
 		links: [
@@ -46,18 +56,34 @@ export const Route = createRootRouteWithContext<RouterAppContext>()({
 
 function RootDocument() {
 	return (
-		<html className="dark" lang="zh-CN">
+		<html lang="zh-CN" suppressHydrationWarning>
 			<head>
 				<HeadContent />
 			</head>
 			<body>
-				<div className="grid h-svh grid-rows-[auto_1fr]">
-					<Header />
-					<Outlet />
-				</div>
-				<Toaster richColors />
-				<TanStackRouterDevtools position="bottom-left" />
-				<ReactQueryDevtools buttonPosition="bottom-right" position="bottom" />
+				<ThemeProvider
+					attribute="class"
+					defaultTheme="system"
+					disableTransitionOnChange
+					enableSystem
+				>
+					<div className="flex min-h-svh flex-col bg-background text-foreground">
+						<Header />
+						<main className="flex flex-1 flex-col" id="main-content">
+							<Outlet />
+						</main>
+					</div>
+					<Toaster richColors />
+					{import.meta.env.DEV ? (
+						<>
+							<TanStackRouterDevtools position="bottom-left" />
+							<ReactQueryDevtools
+								buttonPosition="bottom-right"
+								position="bottom"
+							/>
+						</>
+					) : null}
+				</ThemeProvider>
 				<Scripts />
 			</body>
 		</html>
