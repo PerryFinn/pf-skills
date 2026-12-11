@@ -1,9 +1,10 @@
 import { readFile } from "node:fs/promises";
 import unicodeRanges from "@fontsource-variable/noto-sans-sc/unicode.json";
 import type { APIRoute, GetStaticPaths, InferGetStaticPropsType } from "astro";
-import { generateOGImage } from "fumadocs-ui/og/takumi";
 import type { FontLoader } from "takumi-js";
+import { ImageResponse } from "takumi-js/response";
 
+import { renderOgCard } from "@/lib/og-card";
 import { appName } from "@/lib/shared";
 import { source } from "@/lib/source";
 
@@ -38,10 +39,17 @@ export const getStaticPaths = (() =>
 export const GET: APIRoute<InferGetStaticPropsType<typeof getStaticPaths>> = ({
 	props: { page },
 }) =>
-	generateOGImage({
-		title: page.data.title,
-		description: page.data.description,
-		site: appName,
-		format: "webp",
-		loadFallbackFonts: () => chineseFonts,
-	});
+	new ImageResponse(
+		renderOgCard({
+			title: page.data.title,
+			description: page.data.description,
+			site: appName,
+			skill: page.data.skill,
+		}),
+		{
+			width: 1200,
+			height: 630,
+			format: "webp",
+			loadFallbackFonts: () => chineseFonts,
+		}
+	);
