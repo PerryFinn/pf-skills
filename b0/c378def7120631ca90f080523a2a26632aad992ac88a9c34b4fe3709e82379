@@ -1,0 +1,37 @@
+skills/pf-go-better/references/subagent.md
+  eb20b8c7d76ac925 1-2
+apps/fumadocs/content/docs/skills/pf-go-better.mdx
+  eb20b8c7d76ac925 16,22-24,27,30-31,38,83,85,111,113
+skills/pf-go-better/SKILL.md
+  eb20b8c7d76ac925 10,55,57
+packages/skills/src/loader.ts
+  eb20b8c7d76ac925 228
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.9.5",
+  "base_commit_sha": "b0c378def7120631ca90f080523a2a26632aad992ac88a9c34b4fe3709e82379",
+  "prompts": {
+    "eb20b8c7d76ac925": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "e443526e-5ed2-4d80-970e-4833681a4c21",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": "PerryFinn <perryfinn@163.com>",
+      "messages": [],
+      "total_additions": 57,
+      "total_deletions": 16,
+      "accepted_lines": 57,
+      "overriden_lines": 0,
+      "messages_url": "https://gitai.gz.cvte.cn/cas/1017ade394c1996d290bc9aea5a6e3464ef3d1900f4e53a07065ec654cc71718",
+      "token_usage": {
+        "input_tokens": 25076,
+        "output_tokens": 14383,
+        "cache_read_tokens": 958602,
+        "cache_creation_tokens": null,
+        "total_cost": null
+      }
+    }
+  }
+}
