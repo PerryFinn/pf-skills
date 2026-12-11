@@ -7,7 +7,7 @@ argument-hint: '[agents=3]'
 
 # 产品并行打磨
 
-每次运行即为一轮。你是协调者：负责规划、启动子 Agent、合并改动并维护日志。代码由子 Agent 编写。不要使用 AskUserQuestion；自行做出每项决策并记下理由。
+每次运行即为一轮。你是协调者：负责规划、启动子 Agent、合并改动并维护日志。代码由子 Agent 编写。不要向用户提问；自行做出每项决策并记下理由。
 
 每轮子 Agent 数量：如果第一个参数是数字则取该数字，否则默认为 3。
 
@@ -52,9 +52,9 @@ argument-hint: '[agents=3]'
 
 ## 3. 并行派发
 
-为每个目标从基准分支切出一个新分支 `go-better-<short-name>` 并创建对应的 worktree。随后使用 Agent 工具为每个目标启动一个子 Agent，全部放在同一条消息中发起以便同时运行。不要指定模型（model）或推理强度（effort），使用默认配置。每个提示词包含：
+为每个目标从基准分支切出一个新分支 `go-better-<short-name>` 并创建对应的 worktree。随后为每个目标并行启动一个子 Agent（在支持并行派发时放在同一轮发起，以便同时运行）。不要指定模型（model）或推理强度（effort），使用默认配置。每个提示词包含：
 
-- `${CLAUDE_SKILL_DIR}/subagent.md` 的内容
+- 读取并附上 [子 Agent 执行指南](references/subagent.md) 的内容
 - 对应的 worktree 路径和分支
 - 对应的目标、体验摩擦条目和文件列表
 - 日志中的项目笔记，以及上一轮中相邻区域的交接记录

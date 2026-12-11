@@ -225,7 +225,7 @@ export function loadSkillDirectory(
 				relativeLinks,
 			});
 
-			if (kind === "reference" || relativePath === "subagent.md") {
+			if (kind === "reference") {
 				references.push(buildReferenceDoc(relativePath, rawMd));
 			}
 		}
