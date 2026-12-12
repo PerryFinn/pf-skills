@@ -48,6 +48,9 @@ pf-skills/
 bun install        # 安装依赖并生成环境变量类型
 bun run dev        # 启动开发服务（Web: :3001 / Docs: :4000）
 bun run check      # 代码检查（bun run fix 自动修复）
-bun run skills:check # 校验技能、Codex 策略、README 与 Fumadocs 文档同步
+bun run skills:check # 校验技能、Codex 策略与 README 技能列表
+bun run skills:test  # 测试技能解析和文档加载
 bun run build      # 构建全仓
 ```
+
+文档站直接读取 `skills/`。新增或修改技能时无需同步 MDX 文件，详见[技能页面的加载流程](./apps/fumadocs/README.md#技能页面)。

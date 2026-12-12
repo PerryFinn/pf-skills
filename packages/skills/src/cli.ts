@@ -3,7 +3,6 @@ import { parseArgs } from "node:util";
 
 import { type PolicySyncResult, syncAllCodexPolicies } from "./codex-policy";
 import { generateCatalogArtifacts } from "./generate-catalog";
-import { generateFumadocsSkillsDocs } from "./generate-fumadocs";
 import type { ValidationIssue } from "./schema";
 import { validateAllSkills } from "./validator";
 
@@ -22,7 +21,7 @@ export interface CliRunOptions {
 	stdout?: CliOutputTarget;
 }
 
-type CommandName = "check" | "sync-policy" | "generate" | "generate-docs";
+type CommandName = "check" | "sync-policy" | "generate";
 
 interface CommandConfig {
 	description: string;
@@ -49,14 +48,6 @@ interface CliContext {
 	repoRoot?: string;
 }
 
-interface DiagnosticItem {
-	code: string;
-	file: string;
-	line?: number;
-	message: string;
-	severity: "error" | "warning";
-}
-
 const CLI_ENTRYPOINT = "bun ./packages/skills/src/cli.ts";
 const ANSI_ESC = "\u001b[";
 const README_ISSUE_CODES = new Set([
@@ -69,17 +60,14 @@ const HELP_OPTION = { help: { type: "boolean", short: "h" } } as const;
 
 const COMMANDS: Record<CommandName, CommandConfig> = {
 	check: {
-		description:
-			"Validate skills, Codex policy parity, README table, and Fumadocs docs.",
-		usage: `${CLI_ENTRYPOINT} check [--skip-docs] [--skip-readme]`,
+		description: "Validate skills, Codex policy parity, and README table.",
+		usage: `${CLI_ENTRYPOINT} check [--skip-readme]`,
 		shortcut: "bun run skills:check",
 		options: {
 			...HELP_OPTION,
-			"skip-docs": { type: "boolean" },
 			"skip-readme": { type: "boolean" },
 		},
 		flags: [
-			{ name: "--skip-docs", description: "Skip Fumadocs docs drift check" },
 			{
 				name: "--skip-readme",
 				description: "Skip root README.md skill table check",
@@ -128,29 +116,12 @@ const COMMANDS: Record<CommandName, CommandConfig> = {
 			{ name: "-h, --help", description: "Show help for this command" },
 		],
 	},
-	"generate-docs": {
-		description: "Generate or verify apps/fumadocs/content/docs/skills/*.mdx.",
-		usage: `${CLI_ENTRYPOINT} generate-docs [--check]`,
-		shortcut: "bun run skills:docs",
-		options: {
-			...HELP_OPTION,
-			check: { type: "boolean" },
-		},
-		flags: [
-			{
-				name: "--check",
-				description: "Verify Fumadocs skill pages without writing",
-			},
-			{ name: "-h, --help", description: "Show help for this command" },
-		],
-	},
 };
 
 const COMMAND_NAMES: readonly CommandName[] = [
 	"check",
 	"sync-policy",
 	"generate",
-	"generate-docs",
 ];
 
 function isCommandName(value: string): value is CommandName {
@@ -290,14 +261,14 @@ function parseCommandOptions(
 
 function renderDiagnostics(
 	title: string,
-	items: readonly DiagnosticItem[],
+	items: readonly ValidationIssue[],
 	write: (line?: string) => void,
 	style: Styler
 ): void {
 	if (items.length === 0) {
 		return;
 	}
-	const grouped = new Map<string, DiagnosticItem[]>();
+	const grouped = new Map<string, ValidationIssue[]>();
 	for (const item of items) {
 		const bucket = grouped.get(item.file) ?? [];
 		bucket.push(item);
@@ -362,46 +333,12 @@ function partitionIssues(issues: readonly ValidationIssue[]): {
 	return { policyIssues, readmeIssues, skillIssues };
 }
 
-function collectDocsCheck(
-	skipDocs: boolean,
-	reportOk: boolean,
-	repoRoot?: string
-): { diagnostics: DiagnosticItem[]; drifted: number; stale: number } {
-	if (skipDocs || !reportOk) {
-		return { diagnostics: [], drifted: 0, stale: 0 };
-	}
-	const docsResult = generateFumadocsSkillsDocs({ check: true, repoRoot });
-	const diagnostics: DiagnosticItem[] = [
-		...docsResult.driftedFiles.map((file) => ({
-			code: "FUMADOCS_DRIFT",
-			file: `apps/fumadocs/content/docs/skills/${file}`,
-			message: "Generated doc is out of date",
-			severity: "error" as const,
-		})),
-		...docsResult.staleFiles.map((file) => ({
-			code: "FUMADOCS_STALE",
-			file: `apps/fumadocs/content/docs/skills/${file}`,
-			message: "Stale generated doc exists",
-			severity: "error" as const,
-		})),
-	];
-	return {
-		diagnostics,
-		drifted: docsResult.driftedFiles.length,
-		stale: docsResult.staleFiles.length,
-	};
-}
-
 function buildCheckRows(params: {
-	docsDrifted: number;
-	docsStale: number;
 	policyCount: number;
 	readmeCount: number;
-	reportOk: boolean;
 	skillCount: number;
 	skillErrors: number;
 	skillWarnings: number;
-	skipDocs: boolean;
 	skipReadme: boolean;
 }): CheckRow[] {
 	let skillsStatus: CheckStatus = "PASS";
@@ -430,31 +367,6 @@ function buildCheckRows(params: {
 		};
 	}
 
-	let docsRow: CheckRow = {
-		status: "PASS",
-		label: "Fumadocs docs",
-		detail: `in sync (${params.skillCount} skills)`,
-	};
-	if (params.skipDocs) {
-		docsRow = {
-			status: "SKIP",
-			label: "Fumadocs docs",
-			detail: "skipped (--skip-docs)",
-		};
-	} else if (!params.reportOk) {
-		docsRow = {
-			status: "SKIP",
-			label: "Fumadocs docs",
-			detail: "skipped (fix earlier errors first)",
-		};
-	} else if (params.docsDrifted > 0 || params.docsStale > 0) {
-		docsRow = {
-			status: "FAIL",
-			label: "Fumadocs docs",
-			detail: `${params.docsDrifted} drifted, ${params.docsStale} stale`,
-		};
-	}
-
 	return [
 		{
 			status: skillsStatus,
@@ -470,20 +382,16 @@ function buildCheckRows(params: {
 					: `${params.skillCount} in sync`,
 		},
 		readmeRow,
-		docsRow,
 	];
 }
 
 function renderCheckHints(
-	params: { hasDocsDrift: boolean; hasPolicy: boolean; hasReadme: boolean },
+	params: { hasPolicy: boolean; hasReadme: boolean },
 	ctx: CliContext
 ): void {
 	const hints: string[] = [];
 	if (params.hasPolicy) {
 		hints.push("bun run skills:sync-policy");
-	}
-	if (params.hasDocsDrift) {
-		hints.push("bun run skills:docs");
 	}
 	if (params.hasReadme) {
 		hints.push("Update README.md skill table links to match skills/*/SKILL.md");
@@ -503,7 +411,6 @@ function runCheckCommand(
 	ctx: CliContext
 ): number {
 	const startTime = performance.now();
-	const skipDocs = Boolean(flags["skip-docs"]);
 	const skipReadme = Boolean(flags["skip-readme"]);
 
 	const report = validateAllSkills({
@@ -513,34 +420,18 @@ function runCheckCommand(
 	const { policyIssues, readmeIssues, skillIssues } = partitionIssues(
 		report.issues
 	);
-	const docsCheck = collectDocsCheck(skipDocs, report.ok, ctx.repoRoot);
 
-	const diagnostics: DiagnosticItem[] = [
-		...report.issues.map((issue) => ({
-			code: issue.code,
-			file: issue.file,
-			line: issue.line,
-			message: issue.message,
-			severity: issue.severity,
-		})),
-		...docsCheck.diagnostics,
-	];
-	const errors = diagnostics.filter((item) => item.severity === "error");
-	const warnings = diagnostics.filter((item) => item.severity === "warning");
+	const { errors, warnings } = report;
 	const failed = errors.length > 0;
 	const duration = formatDurationMs(startTime);
 
 	const rows = buildCheckRows({
-		docsDrifted: docsCheck.drifted,
-		docsStale: docsCheck.stale,
 		policyCount: policyIssues.length,
 		readmeCount: readmeIssues.length,
-		reportOk: report.ok,
 		skillCount: report.skillCount,
 		skillErrors: skillIssues.filter((item) => item.severity === "error").length,
 		skillWarnings: skillIssues.filter((item) => item.severity === "warning")
 			.length,
-		skipDocs,
 		skipReadme,
 	});
 
@@ -558,7 +449,6 @@ function runCheckCommand(
 		renderDiagnostics("Warnings", warnings, ctx.err, ctx.errStyle);
 		renderCheckHints(
 			{
-				hasDocsDrift: docsCheck.drifted > 0 || docsCheck.stale > 0,
 				hasPolicy: policyIssues.length > 0,
 				hasReadme: readmeIssues.length > 0,
 			},
@@ -688,53 +578,6 @@ function runGenerateCommand(
 	return 0;
 }
 
-function runGenerateDocsCommand(
-	flags: Record<string, boolean | undefined>,
-	ctx: CliContext
-): number {
-	const startTime = performance.now();
-	const check = Boolean(flags.check);
-	const result = generateFumadocsSkillsDocs({
-		check,
-		repoRoot: ctx.repoRoot,
-	});
-	const duration = formatDurationMs(startTime);
-
-	if (check) {
-		if (result.driftedFiles.length > 0 || result.staleFiles.length > 0) {
-			for (const file of result.driftedFiles) {
-				ctx.err(
-					`  ${ctx.errStyle.error("[DRIFT]")}  apps/fumadocs/content/docs/skills/${file}`
-				);
-			}
-			for (const file of result.staleFiles) {
-				ctx.err(
-					`  ${ctx.errStyle.warn("[STALE]")}  apps/fumadocs/content/docs/skills/${file}`
-				);
-			}
-			ctx.err(
-				`${ctx.errStyle.bold("Suggested fix:")} ${ctx.errStyle.info("bun run skills:docs")}`
-			);
-			return 1;
-		}
-		ctx.out(
-			`${ctx.outStyle.success("PASS")}  Fumadocs skill docs up to date (${result.skillCount} skills) | ${ctx.outStyle.dim(duration)}`
-		);
-		return 0;
-	}
-
-	for (const file of result.writtenFiles) {
-		ctx.out(`  [WRITTEN]  apps/fumadocs/content/docs/skills/${file}`);
-	}
-	for (const file of result.deletedFiles) {
-		ctx.out(`  [DELETED]  apps/fumadocs/content/docs/skills/${file}`);
-	}
-	ctx.out(
-		`${ctx.outStyle.success("PASS")}  Fumadocs skill docs generated (${result.skillCount} skills, ${result.writtenFiles.length} written, ${result.deletedFiles.length} removed) | ${ctx.outStyle.dim(duration)}`
-	);
-	return 0;
-}
-
 export function runCli(argv: string[], options: CliRunOptions = {}): number {
 	const ctx = createContext(options);
 	const [command, ...rest] = argv;
@@ -769,8 +612,6 @@ export function runCli(argv: string[], options: CliRunOptions = {}): number {
 				return runSyncPolicyCommand(flags, ctx);
 			case "generate":
 				return runGenerateCommand(flags, ctx);
-			case "generate-docs":
-				return runGenerateDocsCommand(flags, ctx);
 			default:
 				return 1;
 		}

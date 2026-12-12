@@ -4,12 +4,18 @@ import { llms, loader } from "fumadocs-core/source";
 
 import { docsRoute } from "./shared";
 import type { SkillDirectoryItem } from "./skill-types";
+import { createSkillSource } from "./skills/source";
 
 export const source = loader({
-	source: toFumadocsSource(
-		await getCollection("docs"),
-		await getCollection("meta")
-	),
+	source: {
+		docs: toFumadocsSource(
+			await getCollection("docs"),
+			await getCollection("meta")
+		),
+		skills: createSkillSource(
+			(await getCollection("skills")).map((entry) => entry.data)
+		),
+	},
 	baseUrl: docsRoute,
 });
 
@@ -17,10 +23,10 @@ export function getSkillDirectoryItems(): SkillDirectoryItem[] {
 	return source
 		.getPages()
 		.flatMap((page): SkillDirectoryItem[] => {
-			const { description, skill } = page.data;
-			if (!skill) {
+			if (page.type !== "skills" || !page.data.skill) {
 				return [];
 			}
+			const { description, skill } = page.data;
 			return [
 				{
 					argumentHint: skill.argumentHint,
@@ -46,7 +52,7 @@ export const docsLlms = llms(source, {
 		if (page.data.description) {
 			sections.push(page.data.description);
 		}
-		if (page.data.skill) {
+		if (page.type === "skills" && page.data.skill) {
 			const { skill } = page.data;
 			const metaLines = [
 				`- Skill ID: \`${skill.slug}\``,

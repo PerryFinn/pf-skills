@@ -37,7 +37,6 @@
     "postinstall": "varlock codegen --path ./apps/web/ && bun run skills:generate",
     "prepare": "husky",
     "skills:check": "bun run --filter @pf-skills/skills check",
-    "skills:docs": "bun run --filter @pf-skills/skills generate-docs",
     "skills:generate": "bun run --filter @pf-skills/skills generate",
     "skills:sync-policy": "bun run --filter @pf-skills/skills sync-policy",
     "skills:test": "bun test packages/skills apps/fumadocs/test"

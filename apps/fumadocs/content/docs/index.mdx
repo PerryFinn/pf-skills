@@ -6,7 +6,7 @@ lang: zh-CN
 
 `pf-skills` 是个人维护的 Agent Skills 集合与中文使用文档工作区，聚焦日常研发中的高频工程工作流，涵盖 Git 提交拆分、数据库架构与在线迁移、技术写作规范、代码库机制探索、测试清理与并行打磨等场景。
 
-本站所有技能页面均由仓库根目录 `skills/` 自动同步生成，保持文档内容、元数据与技能原始定义一致。
+文档站直接读取根目录 `skills/` 下的技能定义、配置和参考文档。新增或修改技能后，无需手动同步文档。
 
 ## 安装方式
 
@@ -55,8 +55,7 @@ pf-skills/
 ```bash
 bun install          # 安装依赖并生成类型与目录产物
 bun run dev          # 启动本地开发服务（Web: :3001 / Docs: :4000）
-bun run skills:docs  # 从 skills/ 重新同步 Fumadocs 技能文档
-bun run skills:check # 校验技能规范、Codex 策略、README 与文档同步
+bun run skills:check # 校验技能规范、Codex 策略与 README 技能列表
 bun run check        # 运行 Ultracite / Biome 代码规范检查
 bun run build        # 构建全仓
 ```

@@ -45,7 +45,7 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      - name: Validate skills, Codex policy, README & Fumadocs sync
+      - name: Validate skills, Codex policy and README
         run: bun run skills:check
 
       - name: Test skills and documentation loading

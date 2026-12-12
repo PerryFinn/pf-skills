@@ -1,6 +1,7 @@
 ---
 import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
 import { Docs } from "@/components/docs";
+import { SkillBody } from "@/components/skill-body";
 import Layout from "@/layouts/Layout.astro";
 import { getPageImageUrl, gitConfig, skillsRoute } from "@/lib/shared";
 import { getSkillDirectoryItems, source } from "@/lib/source";
@@ -16,14 +17,14 @@ export const getStaticPaths = (() =>
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 const { page } = Astro.props;
-const { body: Content, toc } = await page.data.load();
+const content = await page.data.load();
+const Content = "body" in content ? content.body : undefined;
+const skill = page.type === "skills" ? page.data.skill : undefined;
 const pageTree = await source.serializePageTree(source.getPageTree());
 const sourceFile =
 	page.data.sourceFile ?? `apps/fumadocs/content/docs/${page.path}`;
 const skillDirectory =
-	!page.data.skill && page.url === skillsRoute
-		? getSkillDirectoryItems()
-		: undefined;
+	!skill && page.url === skillsRoute ? getSkillDirectoryItems() : undefined;
 const isSkillDirectory = Boolean(skillDirectory && skillDirectory.length > 0);
 ---
 
@@ -40,14 +41,17 @@ const isSkillDirectory = Boolean(skillDirectory && skillDirectory.length > 0);
 		markdownUrl={`${page.url}.md`}
 		params={Astro.params}
 		pathname={Astro.url.pathname}
-		skill={page.data.skill}
+		skill={skill}
 		skillDirectory={skillDirectory}
 		title={page.data.title}
-		toc={toc}
+		toc={content.toc}
 		transition:persist="docs"
 		tree={pageTree}
 		client:load
 	>
-		{!isSkillDirectory && <Content />}
+		{Content && <Content />}
+		{!isSkillDirectory && "tree" in content && (
+			<SkillBody client:load tree={content.tree} />
+		)}
 	</Docs>
 </Layout>

@@ -107,11 +107,7 @@ export function HomeSkillsGrid({ skills }: { skills: SkillDirectoryItem[] }) {
 	if (skills.length === 0) {
 		return (
 			<div className="rounded-xl border border-fd-border bg-fd-card/40 px-6 py-10 text-center text-fd-muted-foreground text-sm">
-				当前暂无已收录技能，请运行{" "}
-				<code className="rounded border border-fd-border bg-fd-background px-1.5 py-0.5 font-mono text-fd-foreground text-xs">
-					bun run skills:docs
-				</code>{" "}
-				同步技能文档。
+				当前暂无已收录技能。
 			</div>
 		);
 	}

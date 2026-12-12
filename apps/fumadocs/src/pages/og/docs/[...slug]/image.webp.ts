@@ -44,7 +44,7 @@ export const GET: APIRoute<InferGetStaticPropsType<typeof getStaticPaths>> = ({
 			title: page.data.title,
 			description: page.data.description,
 			site: appName,
-			skill: page.data.skill,
+			skill: page.type === "skills" ? page.data.skill : undefined,
 		}),
 		{
 			width: 1200,

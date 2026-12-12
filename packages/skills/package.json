@@ -11,7 +11,6 @@
     "./codex-policy": "./src/codex-policy.ts",
     "./catalog-query": "./src/catalog-query.ts",
     "./generate-catalog": "./src/generate-catalog.ts",
-    "./generate-fumadocs": "./src/generate-fumadocs.ts",
     "./catalog": {
       "types": "./dist/catalog.d.ts",
       "default": "./dist/catalog.js"
@@ -23,7 +22,6 @@
     "check": "bun ./src/cli.ts check",
     "check-types": "bun ./src/cli.ts generate && tsc -b",
     "generate": "bun ./src/cli.ts generate",
-    "generate-docs": "bun ./src/cli.ts generate-docs",
     "sync-policy": "bun ./src/cli.ts sync-policy --write"
   },
   "dependencies": {

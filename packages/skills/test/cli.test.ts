@@ -93,10 +93,9 @@ describe("skills cli help and argument validation", () => {
 		}
 
 		for (const [command, flag] of [
-			["check", "--skip-docs"],
+			["check", "--skip-readme"],
 			["sync-policy", "--normalize-headers"],
 			["generate", "--check"],
-			["generate-docs", "--check"],
 		] as const) {
 			const result = invokeCli([command, "--help"], { color: false });
 			expect(result.exitCode).toBe(0);
@@ -134,7 +133,7 @@ describe("skills cli help and argument validation", () => {
 });
 
 describe("skills cli real repository checks", () => {
-	test("passes check, sync-policy --check, generate --check, and generate-docs --check", () => {
+	test("passes check, sync-policy --check, and generate --check", () => {
 		const repoRoot = resolveRepoRoot();
 
 		const checkResult = invokeCli(["check"], { repoRoot, color: false });
@@ -142,13 +141,12 @@ describe("skills cli real repository checks", () => {
 		expect(checkResult.stderr).toBe("");
 		expect(checkResult.stdout).toContain("Skills Check Summary");
 		expect(checkResult.stdout).toContain("PASS  Skills");
-		expect(checkResult.stdout).toContain("PASS  Fumadocs docs");
+		expect(checkResult.stdout).toContain("PASS  README sync");
 		expect(checkResult.stdout).toContain("Result: PASS");
 
 		for (const argv of [
 			["sync-policy", "--check"],
 			["generate", "--check"],
-			["generate-docs", "--check"],
 		]) {
 			const res = invokeCli(argv, { repoRoot, color: false });
 			expect(res.exitCode).toBe(0);
@@ -184,67 +182,12 @@ describe("skills cli fixture diagnostics and workflows", () => {
 		expect(result.stderr).toContain("FAIL  Skills");
 		expect(result.stderr).toContain("FAIL  Codex policy");
 		expect(result.stderr).toContain("FAIL  README sync");
-		expect(result.stderr).toContain("SKIP  Fumadocs docs");
 		expect(result.stderr).toContain("BROKEN_RELATIVE_LINK");
 		expect(result.stderr).toContain(":9");
 		expect(result.stderr).toContain("CODEX_POLICY_DRIFT");
 		expect(result.stderr).toContain("README_MISSING_SKILL");
 		expect(result.stderr).toContain("bun run skills:sync-policy");
 		expect(result.stderr).toContain("Result: FAIL");
-	});
-
-	test("reports Fumadocs drift and stale pages and cleans them on generate-docs", () => {
-		const repoRoot = createFixtureRepo();
-		writeSkillFixture(
-			repoRoot,
-			"pf-clean",
-			"---\nname: pf-clean\ndescription: Clean fixture skill\n---\n\n# Clean\n\nReady.\n"
-		);
-		writeFileSync(
-			join(repoRoot, "README.md"),
-			"- [pf-clean](./skills/pf-clean/SKILL.md)\n",
-			"utf8"
-		);
-
-		const docsDir = join(
-			repoRoot,
-			"apps",
-			"fumadocs",
-			"content",
-			"docs",
-			"skills"
-		);
-		mkdirSync(docsDir, { recursive: true });
-		writeFileSync(
-			join(docsDir, "pf-stale.mdx"),
-			[
-				"---",
-				'title: "Stale"',
-				'description: "Stale"',
-				"---",
-				"",
-				"{/* Generated from skills/pf-stale/SKILL.md by @pf-skills/skills. Do not edit manually. */}",
-				"",
-				"Old content",
-			].join("\n"),
-			"utf8"
-		);
-
-		const checkDrifted = invokeCli(["check"], { repoRoot, color: false });
-		expect(checkDrifted.exitCode).toBe(1);
-		expect(checkDrifted.stderr).toContain("FAIL  Fumadocs docs");
-		expect(checkDrifted.stderr).toContain("FUMADOCS_DRIFT");
-		expect(checkDrifted.stderr).toContain("FUMADOCS_STALE");
-		expect(checkDrifted.stderr).toContain("bun run skills:docs");
-
-		const docsWrite = invokeCli(["generate-docs"], { repoRoot, color: false });
-		expect(docsWrite.exitCode).toBe(0);
-		expect(docsWrite.stdout).toContain("[WRITTEN]");
-		expect(docsWrite.stdout).toContain("[DELETED]");
-
-		const checkAfterSync = invokeCli(["check"], { repoRoot, color: false });
-		expect(checkAfterSync.exitCode).toBe(0);
-		expect(checkAfterSync.stdout).toContain("PASS  Fumadocs docs");
 	});
 
 	test("surfaces both policy drift and legacy header normalization reasons when both occur", () => {
