@@ -40,7 +40,7 @@
     "skills:docs": "bun run --filter @pf-skills/skills generate-docs",
     "skills:generate": "bun run --filter @pf-skills/skills generate",
     "skills:sync-policy": "bun run --filter @pf-skills/skills sync-policy",
-    "skills:test": "bun test packages/skills"
+    "skills:test": "bun test packages/skills apps/fumadocs/test"
   },
   "lint-staged": {
     "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,json,jsonc,css,html,graphql,gql}": [

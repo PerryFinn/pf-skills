@@ -48,7 +48,7 @@ jobs:
       - name: Validate skills, Codex policy, README & Fumadocs sync
         run: bun run skills:check
 
-      - name: Run @pf-skills/skills unit tests
+      - name: Test skills and documentation loading
         run: bun run skills:test
 
       - name: Check formatting and lint (Ultracite / Biome)

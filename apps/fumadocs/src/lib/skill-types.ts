@@ -1,21 +1,10 @@
-export type SkillFileKind =
-	| "asset"
-	| "extra"
-	| "openai-config"
-	| "reference"
-	| "skill";
+import type {
+	SkillFileEntry,
+	SkillInvocationMode,
+	SkillReferenceDoc,
+} from "@pf-skills/skills/schema";
 
-export interface SkillFileMeta {
-	kind: SkillFileKind;
-	path: string;
-	size: number;
-}
-
-export interface SkillReferenceMeta {
-	path: string;
-	slug: string;
-	title: string;
-}
+export type SkillFileKind = SkillFileEntry["kind"];
 
 export interface SkillDirectoryItem {
 	argumentHint?: string;
@@ -24,7 +13,7 @@ export interface SkillDirectoryItem {
 	fileCount: number;
 	hasReferences: boolean;
 	installCommand: string;
-	invocationMode: "explicit-only" | "model-or-explicit";
+	invocationMode: SkillInvocationMode;
 	referenceCount: number;
 	shortDescription: string;
 	slug: string;
@@ -40,14 +29,14 @@ export interface SkillPageMeta {
 	disableModelInvocation: boolean;
 	displayName: string;
 	fileCount: number;
-	files: SkillFileMeta[];
+	files: SkillFileEntry[];
 	hasAssets: boolean;
 	hasReferences: boolean;
 	headingsCount: number;
 	iconDataUri?: string;
 	installCommand: string;
-	invocationMode: "explicit-only" | "model-or-explicit";
-	references: SkillReferenceMeta[];
+	invocationMode: SkillInvocationMode;
+	references: Pick<SkillReferenceDoc, "path" | "slug" | "title">[];
 	slug: string;
 }
 
