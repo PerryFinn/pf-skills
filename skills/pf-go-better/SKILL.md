@@ -2,7 +2,7 @@
 name: pf-go-better
 description: 对该仓库中的产品进行一轮打磨：用并行子 Agent 修复最严重的体验摩擦，然后合并并推送。用于 /pf-go-better。
 disable-model-invocation: true
-argument-hint: '[agents=3]'
+argument-hint: "[agents=3]"
 ---
 
 # 产品并行打磨
