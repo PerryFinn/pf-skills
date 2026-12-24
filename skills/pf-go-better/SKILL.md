@@ -88,4 +88,4 @@ argument-hint: "[agents=3]"
 
 仅当截图比文字或数据更能说明优化效果时，才为本轮有代表性的改动配图。无需逐项配图，整轮也可以不配图。若用截图做前后对比，用「改动前」和「改动后」两个 Markdown 链接直接指向同一场景的截图。清理 worktree 后，确认引用的图片仍可打开。
 
-总结末尾用一行报告 `.go-better/screenshots/` 的截图总数和总大小。超过 500 MB 时在结尾醒目提示用户，并说明清理方式：可按轮次整个删除 `screenshots/round-XXXX/`，代价仅是对应 `history/round-XXXX.md` 中的图片链接失效，文字记录不受影响。不自行删除截图。
+结束前检查 `.go-better/screenshots/` 的总大小。未超过 500 MB 时不在总结中提及截图占用。超过 500 MB 时在结尾醒目提示用户当前截图总数和总大小，并说明清理方式：可按轮次整个删除 `screenshots/round-XXXX/`，代价仅是对应 `history/round-XXXX.md` 中的图片链接失效，文字记录不受影响。不自行删除截图。
