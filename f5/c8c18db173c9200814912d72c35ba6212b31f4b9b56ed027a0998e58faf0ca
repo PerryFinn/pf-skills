@@ -1,0 +1,31 @@
+skills/pf-go-better/SKILL.md
+  3d3586964c83c054 91
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.9.8",
+  "base_commit_sha": "f5c8c18db173c9200814912d72c35ba6212b31f4b9b56ed027a0998e58faf0ca",
+  "prompts": {
+    "3d3586964c83c054": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "52eca113-2cfa-4bae-a441-08aec5a150a5",
+        "model": "claude-opus-5-5-high"
+      },
+      "human_author": "PerryFinn <perryfinn@163.com>",
+      "messages": [],
+      "total_additions": 1,
+      "total_deletions": 1,
+      "accepted_lines": 1,
+      "overriden_lines": 0,
+      "messages_url": "https://gitai.cvte.com/cas/d6494f810fbb586168b93586b184d140d8f76a34966ddafe02b6a4850a3202c5",
+      "token_usage": {
+        "input_tokens": 21047,
+        "output_tokens": 3468,
+        "cache_read_tokens": 605536,
+        "cache_creation_tokens": null,
+        "total_cost": null
+      }
+    }
+  }
+}
