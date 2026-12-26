@@ -22,6 +22,7 @@ npx skills add PerryFinn/pf-skills
 | [`pf-how`](./skills/pf-how/SKILL.md) | 探索代码库，从架构、运行流程和模块归属角度解释某项机制如何工作 |
 | [`pf-opt-doc-report`](./skills/pf-opt-doc-report/SKILL.md) | 将已完成的工程优化沉淀为包含背景、问题分析、方案取舍与量化效果的技术文档 |
 | [`pf-prune-tests`](./skills/pf-prune-tests/SKILL.md) | 识别并清理未验证实际预期行为、重复覆盖或过度依赖实现细节的测试 |
+| [`pf-publish-x-article`](./skills/pf-publish-x-article/SKILL.md) | 默认用内置浏览器将 Open Artifacts 文档、Markdown 或网页排成 X Article 草稿，仅在明确要求时正式发布 |
 | [`pf-reframe`](./skills/pf-reframe/SKILL.md) | 为正在构建的系统提炼领域专家术语、引入相邻领域类比并重写需求描述 |
 | [`pf-sharpen`](./skills/pf-sharpen/SKILL.md) | 从专家视角深化任务深度与原始输入来源，并重写提示词 |
 | [`pf-technical-writing`](./skills/pf-technical-writing/SKILL.md) | 分层技术写作规范（Diátaxis、Google 开发者风格、STE、Global English），用于文档、RFC、PR 与提交信息 |
