@@ -1,0 +1,35 @@
+skills/pf-publish-x-article/SKILL.md
+  35fbba614af1c65e 1-46
+README.md
+  35fbba614af1c65e 25
+skills/pf-publish-x-article/agents/openai.yaml
+  35fbba614af1c65e 1-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.9.9",
+  "base_commit_sha": "00ad368b552319ec6b757aa9e3eca3e01cc4ee1b1b5b532bf5082c438b35a69c",
+  "prompts": {
+    "35fbba614af1c65e": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "aec23cba-0161-4f7f-8286-d71ddd009086",
+        "model": "gemini-4-neon-xhigh"
+      },
+      "human_author": "PerryFinn <perryfinn@163.com>",
+      "messages": [],
+      "total_additions": 51,
+      "total_deletions": 0,
+      "accepted_lines": 51,
+      "overriden_lines": 0,
+      "messages_url": "https://gitai.cvte.com/cas/ccd057be76bcacdecdb68097a0b64ce4858709fbafef09d00d4ce62a1f710a8d",
+      "token_usage": {
+        "input_tokens": 29447,
+        "output_tokens": 17021,
+        "cache_read_tokens": 1260811,
+        "cache_creation_tokens": null,
+        "total_cost": null
+      }
+    }
+  }
+}
